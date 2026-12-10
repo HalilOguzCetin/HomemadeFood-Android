@@ -4,6 +4,7 @@ import android.content.Context
 import android.location.Location
 import android.location.LocationManager
 import android.os.Build
+import android.util.Log
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -31,6 +32,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -49,6 +51,9 @@ import com.google.maps.android.compose.MapProperties
 import com.google.maps.android.compose.rememberCameraPositionState
 import com.homemadefood.app.ui.address.SelectedLocation
 import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
 
@@ -129,6 +134,8 @@ fun LocationMapScreen(
         mutableStateOf<String?>(null)
     }
 
+    var isMapLoaded by remember { mutableStateOf(false) }
+
     /*
      * requestKey:
      * 0 -> ekranın ilk açılışı
@@ -198,10 +205,9 @@ fun LocationMapScreen(
                 }
 
             val location =
-                fusedLocationClient
-                    .awaitCurrentLocation(
-                        priority = priority
-                    )
+                withTimeoutOrNull(20_000L) {
+                    fusedLocationClient.awaitCurrentLocation(priority)
+                }
 
             if (location == null) {
                 isLocating = false
@@ -216,7 +222,16 @@ fun LocationMapScreen(
                     location.longitude
                 )
 
-            isLocating = false
+            val mapReady = withTimeoutOrNull(15_000L) {
+                snapshotFlow { isMapLoaded }.first { it }
+            } == true
+
+            if (!mapReady) {
+                isLocating = false
+                locationError = "Konum bulundu ancak harita yüklenemedi. İnternet bağlantınızı kontrol edip tekrar deneyin."
+                Log.w("HomemadeFoodLocation", "Map did not load before camera update")
+                return@LaunchedEffect
+            }
 
             cameraPositionState.animate(
                 update =
@@ -227,11 +242,15 @@ fun LocationMapScreen(
                         ),
                 durationMs = 900
             )
+            isLocating = false
+        } catch (exception: CancellationException) {
+            throw exception
         } catch (_: SecurityException) {
             isLocating = false
             locationError =
                 "Konum izni bulunamadı. Haritadan teslimat noktasını elle seçebilirsiniz."
-        } catch (_: Exception) {
+        } catch (exception: Exception) {
+            Log.e("HomemadeFoodLocation", "Current location or map camera failed", exception)
             isLocating = false
             locationError =
                 "Mevcut konum alınırken bir hata oluştu. Haritadan teslimat noktasını elle seçebilirsiniz."
@@ -261,6 +280,8 @@ fun LocationMapScreen(
 
                 cameraPositionState =
                     cameraPositionState,
+
+                onMapLoaded = { isMapLoaded = true },
 
                 properties =
                     MapProperties(
@@ -420,12 +441,16 @@ fun LocationMapScreen(
                             Modifier.fillMaxWidth(),
 
                         enabled =
-                            !cameraPositionState
+                            isMapLoaded && !cameraPositionState
                                 .isMoving &&
                                     !isLocating
                     ) {
                         Text(
                             if (
+                                !isMapLoaded
+                            ) {
+                                "Harita yükleniyor..."
+                            } else if (
                                 cameraPositionState
                                     .isMoving ||
                                 isLocating
