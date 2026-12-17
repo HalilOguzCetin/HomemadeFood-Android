@@ -948,7 +948,7 @@ private fun StorefrontMenuFoodCard(
         modifier = Modifier
             .fillMaxWidth()
             .clickable(onClick = onClick),
-        shape = RoundedCornerShape(18.dp),
+        shape = RoundedCornerShape(16.dp),
         color =
             if (isCurrentlyOpen) {
                 CustomerHomeColors.Surface
@@ -976,7 +976,7 @@ private fun StorefrontMenuFoodCard(
                 modifier = Modifier
                     .width(104.dp)
                     .height(104.dp)
-                    .clip(RoundedCornerShape(14.dp)),
+                    .clip(RoundedCornerShape(16.dp)),
                 contentScale = ContentScale.Crop
             )
 

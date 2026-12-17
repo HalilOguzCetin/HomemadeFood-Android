@@ -565,6 +565,7 @@ private fun NavGraphBuilder.producerOrdersDestination(
             producerOrdersViewModel.loadOrders()
         }
 
+        com.homemadefood.app.ui.components.VisibleRefreshEffect { producerOrdersViewModel.loadOrders(silent = true) }
         ProducerOrdersScreen(
             uiState = producerOrdersUiState,
 

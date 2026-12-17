@@ -1,5 +1,6 @@
 package com.homemadefood.app.ui.customer
 
+import com.homemadefood.app.ui.theme.BrandColors
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -159,8 +160,7 @@ fun CustomerHomeRecommendationBanner(
                     Text(
                         text = "✦",
                         color =
-                            CustomerHomeColors
-                                .Gold,
+                            BrandColors.WarmYellow,
                         style =
                             MaterialTheme
                                 .typography

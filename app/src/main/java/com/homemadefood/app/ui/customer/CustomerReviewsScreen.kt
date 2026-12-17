@@ -1,5 +1,7 @@
 package com.homemadefood.app.ui.customer
 
+import com.homemadefood.app.ui.components.AppOutlinedButton as OutlinedButton
+import com.homemadefood.app.ui.components.AppButton as Button
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -18,12 +20,10 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -414,7 +414,7 @@ private fun ReviewSummaryCard(
         modifier =
             Modifier.fillMaxWidth(),
         shape =
-            RoundedCornerShape(22.dp),
+            RoundedCornerShape(24.dp),
         color =
             CustomerHomeColors
                 .DeepOlive,
@@ -565,7 +565,7 @@ private fun CustomerReviewCard(
         modifier =
             Modifier.fillMaxWidth(),
         shape =
-            RoundedCornerShape(22.dp),
+            RoundedCornerShape(24.dp),
         color =
             CustomerHomeColors.Surface,
         shadowElevation = 2.dp,

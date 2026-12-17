@@ -1,5 +1,8 @@
 package com.homemadefood.app.ui.address
 
+import com.homemadefood.app.ui.components.AppOutlinedTextField as OutlinedTextField
+import com.homemadefood.app.ui.components.AppOutlinedButton as OutlinedButton
+import com.homemadefood.app.ui.components.AppButton as Button
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -20,14 +23,11 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -415,7 +415,7 @@ private fun LocationSelectionCard(
         modifier =
             Modifier.fillMaxWidth(),
         shape =
-            RoundedCornerShape(22.dp),
+            RoundedCornerShape(24.dp),
         color =
             CustomerHomeColors.Surface,
         shadowElevation = 2.dp,
@@ -671,7 +671,7 @@ private fun AddressFormCard(
         modifier =
             Modifier.fillMaxWidth(),
         shape =
-            RoundedCornerShape(22.dp),
+            RoundedCornerShape(24.dp),
         color =
             CustomerHomeColors.Surface,
         shadowElevation = 2.dp,
@@ -1082,7 +1082,7 @@ private fun AddressPreviewCard(
         modifier =
             Modifier.fillMaxWidth(),
         shape =
-            RoundedCornerShape(18.dp),
+            RoundedCornerShape(16.dp),
         color =
             CustomerHomeColors
                 .OliveSoft
@@ -1144,7 +1144,7 @@ private fun DefaultAddressCard(
                     }
                 ),
         shape =
-            RoundedCornerShape(18.dp),
+            RoundedCornerShape(16.dp),
         color =
             CustomerHomeColors.Surface,
         border =

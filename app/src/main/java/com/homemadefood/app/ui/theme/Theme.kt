@@ -5,6 +5,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.material3.Shapes
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.unit.dp
 
 /*
  * HomemadeFood kendi marka paletini kullanır.
@@ -47,7 +50,7 @@ private val DarkColorScheme =
 private val LightColorScheme =
     lightColorScheme(
         primary = HomemadeAmber,
-        onPrimary = HomemadeText,
+        onPrimary = BrandColors.Surface,
         primaryContainer =
             HomemadeAmberContainer,
         onPrimaryContainer =
@@ -56,10 +59,25 @@ private val LightColorScheme =
         secondary = HomemadeBrown,
         onSecondary = HomemadeOnError,
         secondaryContainer =
-            HomemadeBrownContainer,
+            BrandColors.WarmYellow,
         onSecondaryContainer =
             HomemadeOnBrownContainer,
 
+        tertiary = BrandColors.MintDeep,
+        onTertiary = BrandColors.Surface,
+        tertiaryContainer = BrandColors.Mint,
+        onTertiaryContainer = BrandColors.Ink,
+        surfaceTint = BrandColors.Surface,
+        surfaceContainerLowest = BrandColors.Surface,
+        surfaceContainerLow = BrandColors.SurfaceSoft,
+        surfaceContainer = BrandColors.SurfaceSoft,
+        surfaceContainerHigh = BrandColors.MintSoft,
+        surfaceContainerHighest = BrandColors.PaleYellow,
+        outlineVariant = BrandColors.Outline,
+        errorContainer = BrandColors.PrimarySoft,
+        onErrorContainer = BrandColors.Error,
+        inverseSurface = BrandColors.Ink,
+        inverseOnSurface = BrandColors.Surface,
         background = HomemadeBackground,
         onBackground = HomemadeText,
 
@@ -79,7 +97,7 @@ private val LightColorScheme =
 @Composable
 fun HomemadeFoodTheme(
     darkTheme: Boolean =
-        isSystemInDarkTheme(),
+        false,
     content: @Composable () -> Unit
 ) {
     MaterialTheme(
@@ -89,6 +107,11 @@ fun HomemadeFoodTheme(
             } else {
                 LightColorScheme
             },
+        shapes = Shapes(
+            extraSmall = RoundedCornerShape(8.dp), small = RoundedCornerShape(12.dp),
+            medium = RoundedCornerShape(16.dp), large = RoundedCornerShape(24.dp),
+            extraLarge = RoundedCornerShape(24.dp)
+        ),
         typography = Typography,
         content = content
     )

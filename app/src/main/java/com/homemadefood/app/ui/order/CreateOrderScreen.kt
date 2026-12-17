@@ -1,5 +1,8 @@
 package com.homemadefood.app.ui.order
 
+import com.homemadefood.app.ui.components.AppOutlinedTextField as OutlinedTextField
+import com.homemadefood.app.ui.components.AppCard as Card
+import com.homemadefood.app.ui.components.AppButton as Button
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -19,14 +22,11 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -555,7 +555,7 @@ private fun CheckoutProductRow(
             contentDescription = item.foodName,
             modifier = Modifier
                 .size(68.dp)
-                .clip(RoundedCornerShape(14.dp))
+                .clip(RoundedCornerShape(16.dp))
         )
 
         Spacer(Modifier.width(12.dp))
@@ -732,7 +732,7 @@ private fun PhoneVerificationSection(
         isLoading -> {
             Surface(
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(18.dp),
+                shape = RoundedCornerShape(16.dp),
                 color = CustomerHomeColors.Surface,
                 border = BorderStroke(
                     1.dp,
@@ -763,7 +763,7 @@ private fun PhoneVerificationSection(
         !errorMessage.isNullOrBlank() -> {
             Surface(
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(18.dp),
+                shape = RoundedCornerShape(16.dp),
                 color = CustomerHomeColors.TerracottaSoft
             ) {
                 Column(
@@ -793,7 +793,7 @@ private fun PhoneVerificationSection(
                         colors = ButtonDefaults.buttonColors(
                             containerColor = CustomerHomeColors.DeepOlive
                         ),
-                        shape = RoundedCornerShape(14.dp)
+                        shape = RoundedCornerShape(16.dp)
                     ) {
                         Text("Tekrar Kontrol Et")
                     }
@@ -804,7 +804,7 @@ private fun PhoneVerificationSection(
         isRequired -> {
             Surface(
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(18.dp),
+                shape = RoundedCornerShape(16.dp),
                 color = CustomerHomeColors.TerracottaSoft
             ) {
                 Row(
@@ -962,7 +962,7 @@ private fun SectionCard(
 ) {
     Card(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(20.dp),
+        shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(
             containerColor = CustomerHomeColors.Surface
         ),

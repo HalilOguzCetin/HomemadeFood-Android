@@ -42,6 +42,9 @@ fun NavGraphBuilder.adminNavGraph(
         route = AppGraph.ADMIN,
         startDestination = AppDestination.AdminHome.route
     ) {
+        composable("admin/deliveries") {
+            com.homemadefood.app.ui.courier.ExternalDeliveryScreen(onBack = { navController.popBackStack() })
+        }
         adminHomeDestination(
             navController = navController,
             onLogoutClick = onLogoutClick
@@ -85,6 +88,7 @@ private fun NavGraphBuilder.adminHomeDestination(
         route = AppDestination.AdminHome.route
     ) {
         AdminHomeScreen(
+            onDeliveryClick = { navController.navigate("admin/deliveries") },
             onProducerApplicationsClick = {
                 navController.navigate(
                     AppDestination.AdminApplications.route

@@ -1,5 +1,9 @@
 package com.homemadefood.app.ui.auth
 
+import com.homemadefood.app.ui.components.AppOutlinedTextField as OutlinedTextField
+import com.homemadefood.app.ui.components.AppOutlinedButton as OutlinedButton
+import com.homemadefood.app.ui.components.AppButton as Button
+import com.homemadefood.app.ui.theme.BrandColors
 import android.util.Patterns
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
@@ -25,11 +29,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -165,7 +166,7 @@ fun ForgotPasswordScreen(
                 Modifier
                     .fillMaxSize()
                     .background(
-                        Color(0xFF2C2117)
+                        BrandColors.Ink
                             .copy(
                                 alpha = 0.10f
                             )
@@ -214,7 +215,7 @@ fun ForgotPasswordScreen(
                     shape = CircleShape,
 
                     color =
-                        Color(0xFF231A13)
+                        BrandColors.Ink
                             .copy(
                                 alpha = 0.58f
                             ),
@@ -325,7 +326,7 @@ fun ForgotPasswordScreen(
                     shape = CircleShape,
 
                     color =
-                        Color(0xFFFFF5DF)
+                        BrandColors.PaleYellow
                             .copy(
                                 alpha = 0.94f
                             ),
@@ -638,7 +639,7 @@ fun ForgotPasswordScreen(
                         ),
 
                     color =
-                        Color(0xFFFFF7EA)
+                        BrandColors.SurfaceSoft
                             .copy(
                                 alpha = 0.90f
                             ),

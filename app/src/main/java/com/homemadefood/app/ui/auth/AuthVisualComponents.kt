@@ -1,5 +1,6 @@
 package com.homemadefood.app.ui.auth
 
+import com.homemadefood.app.ui.theme.BrandColors
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -33,23 +34,23 @@ import androidx.compose.ui.unit.sp
  * AuthBrandLogo içeriği değiştirilebilir.
  */
 internal object AuthVisualColors {
-    val DeepOlive = Color(0xFF24452E)
-    val OliveText = Color(0xFF1E3B26)
-    val BrandOlive = Color(0xFF4F5F3C)
+    val DeepOlive = BrandColors.MintDeep
+    val OliveText = BrandColors.Ink
+    val BrandOlive = BrandColors.MintDeep
 
-    val Gold = Color(0xFFC8A86D)
-    val Cream = Color(0xFFFFF7E9)
+    val Gold = BrandColors.WarmYellow
+    val Cream = BrandColors.Background
 
-    val GlassCard = Color(0xFFFFFCF9)
-    val FieldSurface = Color(0xFFFFFFFF)
-    val FieldBorder = Color(0xFFE5CFC4)
-    val FieldFocused = Color(0xFFC8866F)
+    val GlassCard = BrandColors.Surface
+    val FieldSurface = BrandColors.Surface
+    val FieldBorder = BrandColors.Outline
+    val FieldFocused = BrandColors.Primary
 
-    val Terracotta = Color(0xFFC96F4F)
-    val TerracottaPressed = Color(0xFFB65E41)
+    val Terracotta = BrandColors.Primary
+    val TerracottaPressed = BrandColors.PrimaryPressed
 
-    val InfoSurface = Color(0xFFDC9278)
-    val InfoContent = Color(0xFFFFFAF5)
+    val InfoSurface = BrandColors.MintSoft
+    val InfoContent = BrandColors.Ink
 }
 
 @Composable
@@ -103,7 +104,7 @@ internal fun AuthGlassCard(
 ) {
     Surface(
         modifier = modifier,
-        shape = RoundedCornerShape(30.dp),
+        shape = RoundedCornerShape(24.dp),
         color =
             AuthVisualColors.GlassCard
                 .copy(alpha = 0.88f),

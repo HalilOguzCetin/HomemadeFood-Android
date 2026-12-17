@@ -1,5 +1,6 @@
 package com.homemadefood.app.ui.customer
 
+import com.homemadefood.app.ui.theme.BrandColors
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -28,23 +29,23 @@ import com.homemadefood.app.R
  * aynı renkler tek noktadan kullanılacak.
  */
 internal object CustomerHomeColors {
-    val DeepOlive = Color(0xFF23462E)
-    val Olive = Color(0xFF4D6444)
-    val OliveSoft = Color(0xFFE6EBD8)
+    val DeepOlive = BrandColors.MintDeep
+    val Olive = BrandColors.MintDeep
+    val OliveSoft = BrandColors.MintSoft
 
-    val Terracotta = Color(0xFFCB6F4D)
-    val TerracottaSoft = Color(0xFFF7DFD4)
+    val Terracotta = BrandColors.Primary
+    val TerracottaSoft = BrandColors.PrimarySoft
 
-    val Cream = Color(0xFFFFFBF4)
-    val Surface = Color(0xFFFFFFFF)
-    val SurfaceSoft = Color(0xFFFFF7ED)
+    val Cream = BrandColors.Background
+    val Surface = BrandColors.Surface
+    val SurfaceSoft = BrandColors.SurfaceSoft
 
-    val Text = Color(0xFF1E2D22)
-    val TextMuted = Color(0xFF6D756D)
-    val Outline = Color(0xFFE2DDD4)
+    val Text = BrandColors.Ink
+    val TextMuted = BrandColors.Muted
+    val Outline = BrandColors.Outline
 
-    val Gold = Color(0xFFE7A83B)
-    val Error = Color(0xFFBA1A1A)
+    val Gold = BrandColors.GoldText
+    val Error = BrandColors.Error
 }
 
 /*
@@ -53,50 +54,9 @@ internal object CustomerHomeColors {
  *
  * Bottom navigation H8'de ayrıca tasarlanacak.
  */
-private val customerHomeColorScheme =
-    lightColorScheme(
-        primary = CustomerHomeColors.DeepOlive,
-        onPrimary = Color.White,
-        primaryContainer =
-            CustomerHomeColors.OliveSoft,
-        onPrimaryContainer =
-            CustomerHomeColors.DeepOlive,
-
-        secondary = CustomerHomeColors.Terracotta,
-        onSecondary = Color.White,
-        secondaryContainer =
-            CustomerHomeColors.TerracottaSoft,
-        onSecondaryContainer =
-            CustomerHomeColors.Text,
-
-        background = CustomerHomeColors.Cream,
-        onBackground = CustomerHomeColors.Text,
-
-        surface = CustomerHomeColors.Surface,
-        onSurface = CustomerHomeColors.Text,
-
-        surfaceVariant =
-            CustomerHomeColors.SurfaceSoft,
-        onSurfaceVariant =
-            CustomerHomeColors.TextMuted,
-
-        outline = CustomerHomeColors.Outline,
-
-        error = CustomerHomeColors.Error,
-        onError = Color.White
-    )
-
 @Composable
-internal fun CustomerHomeTheme(
-    content: @Composable () -> Unit
-) {
-    MaterialTheme(
-        colorScheme =
-            customerHomeColorScheme,
-        typography =
-            MaterialTheme.typography,
-        content = content
-    )
+internal fun CustomerHomeTheme(content: @Composable () -> Unit) {
+    com.homemadefood.app.ui.theme.HomemadeFoodTheme(content = content)
 }
 
 @Composable

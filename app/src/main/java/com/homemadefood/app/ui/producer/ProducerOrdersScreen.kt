@@ -1,5 +1,8 @@
 package com.homemadefood.app.ui.producer
 
+import com.homemadefood.app.ui.components.AppCard as Card
+import com.homemadefood.app.ui.components.AppOutlinedButton as OutlinedButton
+import com.homemadefood.app.ui.components.AppButton as Button
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -12,16 +15,14 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.homemadefood.app.data.model.ProducerOrderResponse
@@ -207,11 +208,12 @@ private fun ProducerOrderCard(
     onDeliveredClick: () -> Unit
 ) {
     Card(
-        modifier = Modifier.fillMaxWidth()
+        modifier = Modifier.fillMaxWidth().testTag("producer-order-${order.orderId}")
     ) {
         Column(
             modifier = Modifier.padding(16.dp)
         ) {
+            if (order.hasCourierDelivery) com.homemadefood.app.ui.courier.DeliveryTrackingCard(order.orderId, pickup = true)
             Row(
                 modifier = Modifier.fillMaxWidth(),
 
@@ -421,6 +423,7 @@ private fun ProducerOrderCard(
             )
 
             ProducerOrderActionSection(
+                hasCourierDelivery = order.hasCourierDelivery,
                 status = order.orderStatus,
                 isUpdating = isUpdating,
                 onAcceptClick = onAcceptClick,
@@ -438,6 +441,7 @@ private fun ProducerOrderCard(
 
 @Composable
 private fun ProducerOrderActionSection(
+    hasCourierDelivery: Boolean,
     status: OrderStatus,
     isUpdating: Boolean,
     onAcceptClick: () -> Unit,
@@ -469,6 +473,11 @@ private fun ProducerOrderActionSection(
             Text("Sipariş güncelleniyor...")
         }
 
+        return
+    }
+
+    if (hasCourierDelivery && status in listOf(OrderStatus.READY, OrderStatus.OUT_FOR_DELIVERY)) {
+        Text("Bu siparişin teslimat durumunu dış teslimat sağlayıcısı günceller.")
         return
     }
 
@@ -556,7 +565,7 @@ private fun ProducerOrderActionSection(
         OrderStatus.CANCELLED -> {
             Text(
                 text =
-                    "Sipariş müşteri tarafından iptal edildi.",
+                    "Sipariş iptal edildi veya teslim edilemeyerek iade edildi.",
                 color =
                     MaterialTheme.colorScheme.error,
                 style =

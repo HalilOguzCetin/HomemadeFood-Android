@@ -9,6 +9,9 @@ import retrofit2.converter.gson.GsonConverterFactory
 import com.homemadefood.app.BuildConfig
 
 object RetrofitClient {
+    val courierApiService: CourierApiService by lazy {
+        retrofit.create(CourierApiService::class.java)
+    }
 
     @Volatile
     private var isInitialized: Boolean =

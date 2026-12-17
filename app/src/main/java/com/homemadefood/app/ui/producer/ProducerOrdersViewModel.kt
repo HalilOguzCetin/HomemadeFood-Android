@@ -8,6 +8,7 @@ import com.homemadefood.app.data.model.ProducerOrderResponse
 import com.homemadefood.app.data.repository.ProducerOrderRepository
 import com.homemadefood.app.data.remote.ApiErrorParser
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -36,14 +37,15 @@ class ProducerOrdersViewModel(
             StateFlow<ProducerOrdersUiState> =
         _uiState.asStateFlow()
 
-    fun loadOrders() {
+    fun loadOrders(silent: Boolean = false) {
+        if (silent && (loadOrdersJob?.isActive == true || updateOrderJob?.isActive == true)) return
         loadOrdersJob?.cancel()
 
         loadOrdersJob =
             viewModelScope.launch {
                 _uiState.value =
                     _uiState.value.copy(
-                        isLoading = true,
+                        isLoading = if (silent) _uiState.value.isLoading else true,
                         errorMessage = null,
                         successMessage = null
                     )
@@ -99,6 +101,7 @@ class ProducerOrdersViewModel(
                                     ) ?: "Gelen siparişler alınamadı."
                             )
                     }
+                } catch (e: CancellationException) { throw e
                 } catch (_: IOException) {
                     _uiState.value =
                         _uiState.value.copy(
@@ -327,6 +330,7 @@ class ProducerOrdersViewModel(
                                     ) ?: "Sipariş durumu güncellenemedi."
                             )
                     }
+                } catch (e: CancellationException) { throw e
                 } catch (_: IOException) {
                     _uiState.value =
                         _uiState.value.copy(

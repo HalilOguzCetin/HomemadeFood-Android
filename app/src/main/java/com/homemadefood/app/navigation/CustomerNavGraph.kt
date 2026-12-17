@@ -106,6 +106,7 @@ fun NavGraphBuilder.customerNavGraph(
             AppDestination.CustomerHome.route
     ) {
 
+
         customerHomeDestination(
             navController = navController,
             context = context
@@ -818,6 +819,7 @@ private fun NavGraphBuilder.customerAccountDestination(
             }
         ) { innerPadding ->
             CustomerAccountScreen(
+                onCourierClick = {},
                 uiState =
                     customerProfileUiState,
 
@@ -2292,6 +2294,7 @@ private fun NavGraphBuilder.orderDetailDestination(
             orderDetailViewModel.loadOrder()
         }
 
+        com.homemadefood.app.ui.components.VisibleRefreshEffect { orderDetailViewModel.loadOrder(silent = true) }
         OrderDetailScreen(
             uiState = orderDetailUiState,
 

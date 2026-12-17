@@ -1,5 +1,8 @@
 package com.homemadefood.app.ui.location
 
+import com.homemadefood.app.ui.components.AppCard as Card
+import com.homemadefood.app.ui.components.AppOutlinedButton as OutlinedButton
+import com.homemadefood.app.ui.components.AppButton as Button
 import android.content.Context
 import android.location.Location
 import android.location.LocationManager
@@ -16,12 +19,9 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -348,7 +348,7 @@ fun LocationMapScreen(
                         .fillMaxWidth(),
 
                 shape =
-                    RoundedCornerShape(20.dp),
+                    RoundedCornerShape(16.dp),
 
                 colors =
                     CardDefaults.cardColors(

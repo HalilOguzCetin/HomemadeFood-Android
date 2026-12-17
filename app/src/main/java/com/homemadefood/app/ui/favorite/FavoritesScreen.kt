@@ -1,5 +1,6 @@
 package com.homemadefood.app.ui.favorite
 
+import com.homemadefood.app.ui.components.AppOutlinedButton as OutlinedButton
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -19,7 +20,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -312,7 +312,7 @@ private fun FavoritesIntroCard(
         modifier =
             Modifier.fillMaxWidth(),
         shape =
-            RoundedCornerShape(18.dp),
+            RoundedCornerShape(16.dp),
         color =
             CustomerHomeColors
                 .OliveSoft
@@ -396,7 +396,7 @@ private fun FavoriteFoodCard(
         modifier =
             Modifier.fillMaxWidth(),
         shape =
-            RoundedCornerShape(22.dp),
+            RoundedCornerShape(24.dp),
         color =
             CustomerHomeColors.Surface,
         shadowElevation = 2.dp,

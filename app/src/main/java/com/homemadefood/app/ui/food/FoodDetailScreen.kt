@@ -1,5 +1,7 @@
 package com.homemadefood.app.ui.food
 
+import com.homemadefood.app.ui.components.AppOutlinedButton as OutlinedButton
+import com.homemadefood.app.ui.components.AppButton as Button
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -17,11 +19,9 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -198,7 +198,7 @@ fun FoodDetailScreen(
 
                                 Surface(
                                     modifier = Modifier.fillMaxWidth(),
-                                    shape = RoundedCornerShape(18.dp),
+                                    shape = RoundedCornerShape(16.dp),
                                     color = CustomerHomeColors.Surface
                                 ) {
                                     Column(
@@ -385,7 +385,7 @@ private fun AllergenInfoPanel(
 
     Surface(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(18.dp),
+        shape = RoundedCornerShape(16.dp),
         color = CustomerHomeColors.TerracottaSoft,
         border = BorderStroke(
             1.dp,
@@ -423,7 +423,7 @@ private fun FoodProductionOrderPanel(
 ) {
     Surface(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(18.dp),
+        shape = RoundedCornerShape(16.dp),
         color = CustomerHomeColors.Surface,
         border = BorderStroke(1.dp, CustomerHomeColors.Outline)
     ) {
@@ -488,7 +488,7 @@ private fun FoodInfoPanel(
 ) {
     Surface(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(18.dp),
+        shape = RoundedCornerShape(16.dp),
         color = CustomerHomeColors.Surface,
         border = BorderStroke(1.dp, CustomerHomeColors.Outline),
         shadowElevation = 2.dp
@@ -594,7 +594,7 @@ private fun BusinessPanel(
 ) {
     Surface(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(18.dp),
+        shape = RoundedCornerShape(16.dp),
         color = CustomerHomeColors.Surface,
         border = BorderStroke(1.dp, CustomerHomeColors.Outline),
         shadowElevation = 2.dp

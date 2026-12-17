@@ -25,7 +25,8 @@ data class ProducerOrderResponse(
     val createdAt: String,
     val statusUpdatedAt: String,
 
-    val items: List<OrderItemResponse>
+    val items: List<OrderItemResponse>,
+    val hasCourierDelivery: Boolean = false
 ) {
     val orderStatus: OrderStatus
         get() =

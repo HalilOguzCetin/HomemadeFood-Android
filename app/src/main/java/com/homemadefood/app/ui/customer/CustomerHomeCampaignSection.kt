@@ -1,5 +1,7 @@
 package com.homemadefood.app.ui.customer
 
+import com.homemadefood.app.ui.components.AppCard as Card
+import com.homemadefood.app.ui.theme.BrandColors
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -16,7 +18,6 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -52,10 +53,10 @@ private val homeCampaigns =
                 "Seçili işletmelerde hafta sonu fırsatlarını keşfedin.",
             emoji = "🍲",
             startColor =
-                CustomerHomeColors.DeepOlive,
+                BrandColors.MintSoft,
             endColor =
-                Color(0xFF506B43),
-            lightContent = true
+                BrandColors.Mint,
+            lightContent = false
         ),
 
         CustomerHomeCampaign(
@@ -65,10 +66,10 @@ private val homeCampaigns =
                 "Mahallenizdeki yeni ev mutfaklarına göz atın.",
             emoji = "🥘",
             startColor =
-                CustomerHomeColors.Terracotta,
+                BrandColors.Coral,
             endColor =
-                Color(0xFFE19A71),
-            lightContent = true
+                BrandColors.WarmYellow,
+            lightContent = false
         ),
 
         CustomerHomeCampaign(
@@ -78,9 +79,9 @@ private val homeCampaigns =
                 "Ev yapımı tatlılarla gününüze sıcak bir mola ekleyin.",
             emoji = "🍰",
             startColor =
-                Color(0xFFFFE5C7),
+                BrandColors.PaleYellow,
             endColor =
-                Color(0xFFFFF4E7),
+                BrandColors.MintSoft,
             lightContent = false
         )
     )
@@ -222,7 +223,7 @@ private fun CustomerCampaignCard(
         if (campaign.lightContent) {
             Color.White
         } else {
-            CustomerHomeColors.DeepOlive
+            BrandColors.Ink
         }
 
     Card(
@@ -282,7 +283,7 @@ private fun CustomerCampaignCard(
                         FontWeight.Bold,
                     color =
                         contentColor
-                            .copy(alpha = 0.78f)
+                            .copy(alpha = 1f)
                 )
 
                 Spacer(
@@ -316,7 +317,7 @@ private fun CustomerCampaignCard(
                             .bodySmall,
                     color =
                         contentColor
-                            .copy(alpha = 0.88f),
+                            .copy(alpha = 1f),
                     maxLines = 2
                 )
             }

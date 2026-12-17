@@ -8,6 +8,7 @@ import com.homemadefood.app.data.repository.OrderRepository
 import com.homemadefood.app.data.repository.ReviewRepository
 import com.homemadefood.app.data.remote.ApiErrorParser
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -33,13 +34,14 @@ class OrderDetailViewModel(
     val uiState: StateFlow<OrderDetailUiState> =
         _uiState.asStateFlow()
 
-    fun loadOrder() {
+    fun loadOrder(silent: Boolean = false) {
+        if (silent && (loadOrderJob?.isActive == true || _uiState.value.isCancelling || _uiState.value.isSubmittingReview || _uiState.value.isReviewFormVisible)) return
         loadOrderJob?.cancel()
 
         loadOrderJob =
             viewModelScope.launch {
 
-                _uiState.value =
+                if (!silent) _uiState.value =
                     _uiState.value.copy(
                         isLoading = true,
                         isReviewStatusLoading = false,
@@ -97,7 +99,7 @@ class OrderDetailViewModel(
                          */
                         if (
                             loadedOrder.orderStatus ==
-                            OrderStatus.DELIVERED
+                            OrderStatus.DELIVERED && (!silent || !_uiState.value.hasCheckedReview)
                         ) {
                             loadExistingReview(
                                 targetOrderId =
@@ -114,6 +116,7 @@ class OrderDetailViewModel(
                         )
                     }
 
+                } catch (e: CancellationException) { throw e
                 } catch (_: IOException) {
                     showError(
                         "Sunucuya bağlanılamadı."
@@ -203,6 +206,7 @@ class OrderDetailViewModel(
                     )
             }
 
+        } catch (e: CancellationException) { throw e
         } catch (_: IOException) {
             _uiState.value =
                 _uiState.value.copy(
@@ -315,6 +319,7 @@ class OrderDetailViewModel(
                     )
                 }
 
+            } catch (e: CancellationException) { throw e
             } catch (_: IOException) {
                 showError(
                     "Sunucuya bağlanılamadı."
@@ -590,6 +595,7 @@ class OrderDetailViewModel(
                         )
                     }
 
+                } catch (e: CancellationException) { throw e
                 } catch (_: IOException) {
                     showError(
                         "Sunucuya bağlanılamadı."

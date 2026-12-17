@@ -1,5 +1,6 @@
 package com.homemadefood.app.ui.customer
 
+import com.homemadefood.app.ui.theme.BrandColors
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -285,8 +286,7 @@ fun CustomerHomeSearchField(
                         contentDescription =
                             "Akıllı Öneri",
                         tint =
-                            CustomerHomeColors
-                                .Gold,
+                            BrandColors.WarmYellow,
                         modifier =
                             Modifier.size(
                                 23.dp

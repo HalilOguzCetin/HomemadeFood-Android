@@ -1,5 +1,10 @@
 package com.homemadefood.app.ui.order
 
+import com.homemadefood.app.ui.components.AppOutlinedTextField as OutlinedTextField
+import com.homemadefood.app.ui.components.AppCard as Card
+import com.homemadefood.app.ui.components.AppOutlinedButton as OutlinedButton
+import com.homemadefood.app.ui.components.AppButton as Button
+import com.homemadefood.app.ui.theme.BrandColors
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -16,15 +21,11 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -33,6 +34,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
@@ -166,6 +170,8 @@ fun OrderDetailScreen(
                                 modifier = Modifier.height(22.dp)
                             )
 
+                            if (order.hasCourierDelivery) com.homemadefood.app.ui.courier.DeliveryTrackingCard(order.orderId, pickup = false)
+
                             OrderIdentityCard(
                                 orderId = order.orderId,
                                 createdAt = order.createdAt,
@@ -279,7 +285,7 @@ fun OrderDetailScreen(
                                         1.dp,
                                         CustomerHomeColors.Error
                                     ),
-                                    shape = RoundedCornerShape(18.dp),
+                                    shape = RoundedCornerShape(16.dp),
                                     colors = ButtonDefaults.outlinedButtonColors(
                                         contentColor = CustomerHomeColors.Error
                                     )
@@ -385,7 +391,7 @@ private fun OrderIdentityCard(
 ) {
     Card(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(22.dp),
+        shape = RoundedCornerShape(24.dp),
         colors = CardDefaults.cardColors(
             containerColor = CustomerHomeColors.Surface
         ),
@@ -455,7 +461,7 @@ private fun OrderStatusBanner(
 
     Card(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(22.dp),
+        shape = RoundedCornerShape(24.dp),
         colors = CardDefaults.cardColors(
             containerColor = style.background
         )
@@ -547,7 +553,7 @@ private fun BusinessSummaryCard(
 ) {
     Card(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(22.dp),
+        shape = RoundedCornerShape(24.dp),
         colors = CardDefaults.cardColors(
             containerColor = CustomerHomeColors.Surface
         ),
@@ -619,7 +625,7 @@ private fun OrderItemsCard(
 ) {
     Card(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(22.dp),
+        shape = RoundedCornerShape(24.dp),
         colors = CardDefaults.cardColors(
             containerColor = CustomerHomeColors.Surface
         ),
@@ -672,7 +678,7 @@ private fun OrderItemsCard(
                             .size(46.dp)
                             .background(
                                 CustomerHomeColors.SurfaceSoft,
-                                RoundedCornerShape(14.dp)
+                                RoundedCornerShape(16.dp)
                             ),
                         contentAlignment = Alignment.Center
                     ) {
@@ -766,7 +772,7 @@ private fun AddressCard(
 ) {
     Card(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(22.dp),
+        shape = RoundedCornerShape(24.dp),
         colors = CardDefaults.cardColors(
             containerColor = CustomerHomeColors.Surface
         ),
@@ -851,7 +857,7 @@ private fun OrderExtraInformationCard(
 ) {
     Card(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(22.dp),
+        shape = RoundedCornerShape(24.dp),
         colors = CardDefaults.cardColors(
             containerColor = CustomerHomeColors.Surface
         ),
@@ -950,7 +956,7 @@ private fun OrderDetailErrorState(
             colors = ButtonDefaults.buttonColors(
                 containerColor = CustomerHomeColors.DeepOlive
             ),
-            shape = RoundedCornerShape(18.dp)
+            shape = RoundedCornerShape(16.dp)
         ) {
             Text("Tekrar Dene")
         }
@@ -983,7 +989,7 @@ private fun statusVisualStyle(
 ): OrderStatusVisualStyle = when (status) {
     OrderStatus.PENDING -> OrderStatusVisualStyle(
         accent = CustomerHomeColors.Gold,
-        background = Color(0xFFFFF7E4),
+        background = BrandColors.PaleYellow,
         symbol = "◷",
         description = "Siparişiniz üreticinin onayını bekliyor."
     )
@@ -1011,7 +1017,7 @@ private fun statusVisualStyle(
 
     OrderStatus.OUT_FOR_DELIVERY -> OrderStatusVisualStyle(
         accent = CustomerHomeColors.Gold,
-        background = Color(0xFFFFF7E4),
+        background = BrandColors.PaleYellow,
         symbol = "→",
         description = "Siparişiniz teslimat için yola çıktı."
     )
@@ -1025,14 +1031,14 @@ private fun statusVisualStyle(
 
     OrderStatus.REJECTED -> OrderStatusVisualStyle(
         accent = CustomerHomeColors.Error,
-        background = Color(0xFFFFECE8),
+        background = BrandColors.PrimarySoft,
         symbol = "×",
         description = "Siparişiniz üretici tarafından reddedildi."
     )
 
     OrderStatus.CANCELLED -> OrderStatusVisualStyle(
         accent = CustomerHomeColors.Error,
-        background = Color(0xFFFFECE8),
+        background = BrandColors.PrimarySoft,
         symbol = "×",
         description = "Siparişiniz iptal edildi."
     )
@@ -1092,7 +1098,7 @@ private fun ReviewSection(
 ) {
     Card(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(22.dp),
+        shape = RoundedCornerShape(24.dp),
         colors = CardDefaults.cardColors(
             containerColor = CustomerHomeColors.Surface
         ),
@@ -1183,7 +1189,7 @@ private fun ReviewSection(
                         colors = ButtonDefaults.buttonColors(
                             containerColor = CustomerHomeColors.Terracotta
                         ),
-                        shape = RoundedCornerShape(18.dp)
+                        shape = RoundedCornerShape(16.dp)
                     ) {
                         Text(
                             text = "Değerlendir / Yorum Yap",
@@ -1256,6 +1262,7 @@ private fun ReviewFormContent(
     ) {
         (1..5).forEach { rating ->
             TextButton(
+                modifier = Modifier.semantics { contentDescription = "$rating yıldız" },
                 onClick = {
                     onRatingSelected(rating)
                 },
@@ -1291,7 +1298,7 @@ private fun ReviewFormContent(
     OutlinedTextField(
         value = comment,
         onValueChange = onCommentChange,
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().testTag("review-comment"),
         label = {
             Text("Yorumunuz")
         },
@@ -1322,7 +1329,7 @@ private fun ReviewFormContent(
         colors = ButtonDefaults.buttonColors(
             containerColor = CustomerHomeColors.Terracotta
         ),
-        shape = RoundedCornerShape(18.dp)
+        shape = RoundedCornerShape(16.dp)
     ) {
         if (isSubmitting) {
             CircularProgressIndicator(

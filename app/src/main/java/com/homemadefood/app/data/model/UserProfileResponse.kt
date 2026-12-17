@@ -26,6 +26,8 @@ data class UserProfileResponse(
 
     val canUseProducerMode: Boolean = false,
 
+    val canUseCourierMode: Boolean = false,
+
     val producerProfileId: Int? = null,
 
     val producerVerificationStatus: String? = null

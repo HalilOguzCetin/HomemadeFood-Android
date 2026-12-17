@@ -1,5 +1,8 @@
 package com.homemadefood.app.ui.customer
 
+import com.homemadefood.app.ui.components.AppOutlinedTextField as OutlinedTextField
+import com.homemadefood.app.ui.components.AppOutlinedButton as OutlinedButton
+import com.homemadefood.app.ui.components.AppButton as Button
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -19,13 +22,10 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -367,7 +367,7 @@ private fun ProducerApplicationForm(
 
     Surface(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(22.dp),
+        shape = RoundedCornerShape(24.dp),
         color = CustomerHomeColors.Surface,
         shadowElevation = 2.dp,
         border =
@@ -496,7 +496,7 @@ private fun ProducerApplicationForm(
 
     Surface(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(22.dp),
+        shape = RoundedCornerShape(24.dp),
         color = CustomerHomeColors.Surface,
         shadowElevation = 2.dp,
         border =
@@ -669,7 +669,7 @@ private fun ProducerApplicationForm(
 
     Surface(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(22.dp),
+        shape = RoundedCornerShape(24.dp),
         color = CustomerHomeColors.Surface,
         shadowElevation = 2.dp,
         border =
@@ -847,7 +847,7 @@ private fun ProducerApplicationForm(
 
         Surface(
             modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(18.dp),
+            shape = RoundedCornerShape(16.dp),
             color =
                 CustomerHomeColors.OliveSoft
         ) {
@@ -969,7 +969,7 @@ private fun ProducerApplicationIntroCard(
 ) {
     Surface(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(20.dp),
+        shape = RoundedCornerShape(16.dp),
         color =
             if (isReapplication) {
                 CustomerHomeColors
@@ -1831,7 +1831,7 @@ private fun ProducerComplianceForm(
 
     Surface(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(14.dp),
+        shape = RoundedCornerShape(16.dp),
         color = CustomerHomeColors.SurfaceSoft
     ) {
         Text(
@@ -1915,7 +1915,7 @@ private fun ComplianceTaxChoice(
             onClick = { onSelected(value) },
             enabled = enabled,
             modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(14.dp),
+            shape = RoundedCornerShape(16.dp),
             colors =
                 ButtonDefaults.buttonColors(
                     containerColor = CustomerHomeColors.OliveSoft,
@@ -1932,7 +1932,7 @@ private fun ComplianceTaxChoice(
             onClick = { onSelected(value) },
             enabled = enabled,
             modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(14.dp),
+            shape = RoundedCornerShape(16.dp),
             border =
                 BorderStroke(
                     1.dp,
@@ -2110,7 +2110,7 @@ private fun ProducerApplicationStatusMessage(
 
     Surface(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(20.dp),
+        shape = RoundedCornerShape(16.dp),
         color = containerColor
     ) {
         Column(
@@ -2331,7 +2331,7 @@ private fun ProducerApplicationLoadError(
                 modifier =
                     Modifier.fillMaxWidth(),
                 shape =
-                    RoundedCornerShape(22.dp),
+                    RoundedCornerShape(24.dp),
                 color =
                     CustomerHomeColors.Surface,
                 border =
