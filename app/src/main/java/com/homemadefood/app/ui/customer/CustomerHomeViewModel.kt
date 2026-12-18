@@ -10,6 +10,7 @@ import com.homemadefood.app.data.repository.CategoryRepository
 import com.homemadefood.app.data.repository.FavoriteRepository
 import com.homemadefood.app.data.repository.FoodRepository
 import com.homemadefood.app.data.repository.StorefrontRepository
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -80,8 +81,6 @@ class CustomerHomeViewModel(
         loadDeliveryAddresses()
         loadCategories()
         loadStorefronts()
-        loadPopularStorefronts()
-        loadPopularFoods()
         loadHomeFavorites()
     }
 
@@ -167,6 +166,9 @@ class CustomerHomeViewModel(
                 address =
                     selectedAddress
             )
+            applySearchFilter()
+            loadPopularStorefronts()
+            loadPopularFoods()
         }
     }
 
@@ -174,6 +176,12 @@ class CustomerHomeViewModel(
         addresses: List<AddressResponse>
     ) {
         if (addresses.isEmpty()) {
+            popularStorefrontLoadJob?.cancel()
+            popularFoodLoadJob?.cancel()
+            _uiState.value = _uiState.value.copy(
+                storefronts = emptyList(), popularStorefronts = emptyList(), popularFoods = emptyList(),
+                isPopularStorefrontsLoading = false, isPopularFoodsLoading = false
+            )
             sessionManager
                 .clearSelectedDeliveryAddress()
 
@@ -271,6 +279,9 @@ class CustomerHomeViewModel(
             address =
                 resolvedAddress
         )
+        applySearchFilter()
+        loadPopularStorefronts()
+        loadPopularFoods()
     }
 
     private fun showDeliveryAddressError(
@@ -585,6 +596,12 @@ class CustomerHomeViewModel(
     ) {
         popularStorefrontLoadJob
             ?.cancel()
+        val city = _uiState.value.selectedDeliveryAddress?.city?.trim()
+        _uiState.value = _uiState.value.copy(popularStorefronts = emptyList())
+        if (city.isNullOrBlank()) {
+            _uiState.value = _uiState.value.copy(isPopularStorefrontsLoading = false)
+            return
+        }
 
         popularStorefrontLoadJob =
             viewModelScope.launch {
@@ -600,7 +617,7 @@ class CustomerHomeViewModel(
                     val response =
                         storefrontRepository
                             .getPopularStorefronts(
-                                limit = limit
+                                limit = limit, city = city
                             )
 
                     val responseBody =
@@ -633,6 +650,8 @@ class CustomerHomeViewModel(
                                 ?: "Popüler işletmeler alınamadı."
                         )
                     }
+                } catch (cancelled: CancellationException) {
+                    throw cancelled
                 } catch (_: IOException) {
                     showPopularStorefrontError(
                         "Popüler işletmeler için sunucuya bağlanılamadı."
@@ -658,6 +677,12 @@ class CustomerHomeViewModel(
     ) {
         popularFoodLoadJob
             ?.cancel()
+        val city = _uiState.value.selectedDeliveryAddress?.city?.trim()
+        _uiState.value = _uiState.value.copy(popularFoods = emptyList())
+        if (city.isNullOrBlank()) {
+            _uiState.value = _uiState.value.copy(isPopularFoodsLoading = false)
+            return
+        }
 
         popularFoodLoadJob =
             viewModelScope.launch {
@@ -673,7 +698,7 @@ class CustomerHomeViewModel(
                     val response =
                         foodRepository
                             .getPopularFoods(
-                                limit = limit
+                                limit = limit, city = city
                             )
 
                     val responseBody =
@@ -706,6 +731,8 @@ class CustomerHomeViewModel(
                                 ?: "Popüler yemekler alınamadı."
                         )
                     }
+                } catch (cancelled: CancellationException) {
+                    throw cancelled
                 } catch (_: IOException) {
                     showPopularFoodError(
                         "Popüler yemekler için sunucuya bağlanılamadı."
@@ -1040,11 +1067,15 @@ class CustomerHomeViewModel(
                 .searchQuery
                 .trim()
 
+        val selectedCity = _uiState.value.selectedDeliveryAddress?.city?.trim()
+        val localStorefronts = if (selectedCity.isNullOrBlank()) emptyList() else loadedStorefronts.filter {
+            it.city.trim().equals(selectedCity, ignoreCase = true)
+        }
         val filtered =
             if (query.isBlank()) {
-                loadedStorefronts
+                localStorefronts
             } else {
-                loadedStorefronts.filter {
+                localStorefronts.filter {
                         storefront ->
 
                     storefront.businessName

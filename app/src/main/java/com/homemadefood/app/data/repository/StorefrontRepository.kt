@@ -31,7 +31,8 @@ class StorefrontRepository(
     }
 
     suspend fun getPopularStorefronts(
-        limit: Int = 6
+        limit: Int = 6,
+        city: String? = null
     ): Response<
             ApiResponse<
                     List<PopularProducerStorefrontResponse>
@@ -39,7 +40,7 @@ class StorefrontRepository(
             > {
         return storefrontApiService
             .getPopularStorefronts(
-                limit = limit
+                limit = limit, city = city
             )
     }
 

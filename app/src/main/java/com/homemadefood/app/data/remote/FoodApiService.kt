@@ -28,7 +28,8 @@ interface FoodApiService {
     @GET("api/Food/popular")
     suspend fun getPopularFoods(
         @Query("limit")
-        limit: Int = 8
+        limit: Int = 8,
+        @Query("city") city: String? = null
     ): Response<
             ApiResponse<
                     List<PopularFoodResponse>

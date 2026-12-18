@@ -362,6 +362,9 @@ class AdminApplicationsViewModel(
                                 errorMessage = null
                             )
                     } else {
+                        if (response.code() == 401 || response.code() == 403) {
+                            _uiState.value = _uiState.value.copy(applications = emptyList())
+                        }
                         showUpdateError(
                             parseErrorMessage(
                                 response.errorBody()

@@ -40,3 +40,7 @@ secrets.properties
 
 # OS files
 Thumbs.db
+
+# Local Kotlin compiler state and JVM crash reports
+.kotlin/
+hs_err_pid*.log

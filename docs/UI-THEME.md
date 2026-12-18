@@ -32,3 +32,11 @@ Android debug APK, test APK, birim testleri ve yayın manifesti kontrolü başar
 ## Son işlev kontrolleri
 
 Pixel 7'de 7 ekran testi geçti. Dış teslimat yönetiminde önceki/sonraki sayfa, sunucunun açıklayıcı hata yanıtı ve iptal edilen demo taşımayı yeniden isteme eklendi. Yeni taşıma sonrası ilk sayfa gösterilir; başarısız sayfa isteği mevcut sayfayı yanlış etiketlemez. Yetki kaybında özel yönetici listesi temizlenir. Bu özellikler ortak palet ve bileşenleri kullanır.
+
+## Konum ve asistan güncellemesi
+
+Ana sayfanın normal işletme listesi ve popüler listeler seçili teslimat adresinin şehrine göre gösterilir. Adres değişiminde popüler içerik temizlenip yeniden istenir; adres yoksa genel liste çağrılmaz.
+
+Görünür Yapay Zeka Asistanı düğmesi yemek/miktar → adres → öneri akışını açar. Mevcut öneri servisi kullanılır; açık uçlu dil modeli bağlı değildir. Yönetici başvuru/kullanıcı işlemlerinde 401/403 alınırsa özel veriler temizlenir.
+
+Güncel APK ve birim testleri derlendi; Pixel 7 üzerinde 11 ekran testi geçti. Bu sayı tüm ekranların her olasılığının veya tüm cihazların doğrulandığı anlamına gelmez.

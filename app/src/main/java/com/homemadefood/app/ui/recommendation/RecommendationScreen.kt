@@ -33,6 +33,10 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -63,6 +67,7 @@ fun RecommendationScreen(
     onOpenFoodClick: (Int) -> Unit,
     modifier: Modifier = Modifier
 ) {
+    var choosingAddress by rememberSaveable { mutableStateOf(false) }
     val interactionEnabled =
         !uiState.isSearching &&
                 uiState.selectingFoodId == null &&
@@ -121,13 +126,9 @@ fun RecommendationScreen(
                             RecommendationIntroCard()
                         }
 
-                        item(
-                            key = "recommendation_availability_info"
-                        ) {
-                            RecommendationAvailabilityInfoCard()
-                        }
 
-                        item(
+
+                        if (!choosingAddress) item(
                             key = "recommendation_search_form"
                         ) {
                             RecommendationSearchCard(
@@ -142,9 +143,25 @@ fun RecommendationScreen(
                                 onQuantityTextChange =
                                     onQuantityTextChange
                             )
+                            Button(
+                                onClick = { choosingAddress = true },
+                                enabled = interactionEnabled && uiState.searchText.trim().length in 2..100 &&
+                                    (uiState.quantityText.toIntOrNull() ?: 0) in 1..100,
+                                modifier = Modifier.fillMaxWidth().padding(top = 12.dp)
+                            ) { Text("Devam et · Teslimat adresi") }
+
                         }
 
-                        item(
+                        if (choosingAddress) item(key = "assistant_request") {
+                            Surface(shape = RoundedCornerShape(20.dp), color = MaterialTheme.colorScheme.secondaryContainer) {
+                                Column(Modifier.fillMaxWidth().padding(16.dp)) {
+                                    Text("Siz: ${uiState.quantityText} adet ${uiState.searchText}", style = MaterialTheme.typography.titleMedium)
+                                    Text("Asistan: Hangi adrese teslim edilsin? Adresi seçip gönder; açık işletmeleri karşılaştırayım.")
+                                    TextButton(onClick = { choosingAddress = false }, enabled = interactionEnabled) { Text("İsteğimi düzenle") }
+                                }
+                            }
+                        }
+                        if (choosingAddress) item(
                             key = "recommendation_address_title"
                         ) {
                             RecommendationAddressHeader(
@@ -155,7 +172,7 @@ fun RecommendationScreen(
                             )
                         }
 
-                        itemsIndexed(
+                        if (choosingAddress) itemsIndexed(
                             items = uiState.addresses,
                             key = { _, address ->
                                 address.id
@@ -176,7 +193,7 @@ fun RecommendationScreen(
                             )
                         }
 
-                        item(
+                        if (choosingAddress) item(
                             key = "recommendation_search_action"
                         ) {
                             Column {
@@ -222,7 +239,7 @@ fun RecommendationScreen(
                                     } else {
                                         Text(
                                             text =
-                                                "✦  En Uygun Üreticileri Bul",
+                                                "Gönder · Önerileri getir",
                                             style =
                                                 MaterialTheme
                                                     .typography
@@ -398,7 +415,7 @@ private fun RecommendationHeader(
                 modifier = Modifier.weight(1f)
             ) {
                 Text(
-                    text = "Akıllı Üretici Önerisi",
+                    text = "Yapay Zeka Asistanı",
                     style =
                         MaterialTheme.typography
                             .headlineMedium,
@@ -413,7 +430,7 @@ private fun RecommendationHeader(
 
                 Text(
                     text =
-                        "İhtiyacınıza en uygun üreticileri karşılaştırın.",
+                        "Ne yemek istediğini söyle, birlikte uygun seçenekleri bulalım.",
                     style =
                         MaterialTheme.typography
                             .bodyMedium,
@@ -478,7 +495,7 @@ private fun RecommendationIntroCard() {
                 )
 
                 Text(
-                    text = "Nasıl çalışıyor?",
+                    text = "Merhaba! Bugün ne yemek istersin?",
                     style =
                         MaterialTheme.typography
                             .titleMedium,
@@ -493,7 +510,7 @@ private fun RecommendationIntroCard() {
 
             Text(
                 text =
-                    "Aradığınız yemek, miktar ve teslimat adresine göre sistem; yalnızca şu anda sipariş alan açık işletmeleri değerlendirir ve puan, mesafe, hazırlama süresi ile üretici kapasitesine göre en uygun ilk üç seçeneği sıralar.",
+                    "Önce yemek adını ve miktarı yaz, sonra teslimat adresini seç. Sana açık işletmelerden üç seçenek sunayım. Bu asistan mevcut ürünleri puan, mesafe, hazırlama süresi ve kapasiteye göre karşılaştırır; genel amaçlı bir sohbet modeli değildir.",
                 style =
                     MaterialTheme.typography
                         .bodyMedium,

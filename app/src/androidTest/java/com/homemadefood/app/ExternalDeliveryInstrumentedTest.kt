@@ -224,6 +224,57 @@ class ExternalDeliveryInstrumentedTest {
             screenshot("theme-login")
         }
     }
+    @Test fun j_customerAccountPagesLoad() {
+        signIn("customer", "")
+        ActivityScenario.launch(MainActivity::class.java).use {
+            waitText("Hesabım"); click("Hesabım"); click("Profilim")
+            waitText("Profili Düzenle"); screenshot("customer-profile")
+            click("←  Hesabıma Dön"); click("Adreslerim")
+            waitText("Kayıtlı Adresler"); screenshot("customer-addresses")
+            click("←  Hesabıma Dön"); click("Favorilerim")
+            waitText("Favorilerim"); screenshot("customer-favorites")
+        }
+    }
+    @Test fun k_producerFoodManagementLoads() {
+        signIn("producer", "")
+        ActivityScenario.launch(MainActivity::class.java).use {
+            waitText("Hesabım"); click("Hesabım"); click("Üretici Moduna Geç")
+            waitText("Üretici Paneli"); click("Yemeklerimi Yönet")
+            waitText("Pixel7 Test Çorbası"); screenshot("producer-foods")
+            click("← Üretici Paneline Dön"); waitText("Üretici Paneli")
+            click("Profili Görüntüle"); waitText("Pixel7 Test Mutfağı")
+            screenshot("producer-profile")
+        }
+    }
+    @Test fun i_assistantGuidesFoodAndAddressSelection() {
+        signIn("customer", "")
+        ActivityScenario.launch(MainActivity::class.java).use {
+            waitText("Hesabım")
+            compose.onNodeWithContentDescription("Yapay Zeka Asistanı").performClick()
+            waitText("Yapay Zeka Asistanı")
+            compose.onNode(hasText("Aradığınız yemek") and hasSetTextAction()).performTextReplacement("Test")
+            compose.onNode(hasText("Miktar") and hasSetTextAction()).performTextReplacement("2")
+            click("Devam et · Teslimat adresi")
+            waitText("Siz: 2 adet Test")
+            screenshot("assistant-address-step")
+            click("İsteğimi düzenle")
+            waitText("Aradığınız yemek")
+        }
+    }
+    @Test fun h_adminManagementScreensLoadFromNativeNavigation() {
+        signIn("admin", "")
+        ActivityScenario.launch(MainActivity::class.java).use {
+            waitText("Admin Paneli")
+            click("Başvuruları Gör"); waitText("Üretici Başvuruları")
+            screenshot("admin-applications")
+            click("← Admin Paneline Dön"); waitText("Admin Paneli")
+            click("Kullanıcıları Gör"); waitText("Kullanıcı Yönetimi")
+            screenshot("admin-users")
+            click("← Admin Paneline Dön"); waitText("Admin Paneli")
+            click("Siparişleri Gör"); waitText("Tüm Siparişler")
+            screenshot("admin-orders")
+        }
+    }
     @Test fun g_cancelledTransportCanBeRequestedAgain() {
         val id = fixture.getInt("returnOrderId")
         signIn("admin", "admin")

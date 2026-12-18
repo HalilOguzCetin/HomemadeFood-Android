@@ -31,7 +31,8 @@ class FoodRepository(
     }
 
     suspend fun getPopularFoods(
-        limit: Int = 8
+        limit: Int = 8,
+        city: String? = null
     ): Response<
             ApiResponse<
                     List<PopularFoodResponse>
@@ -39,7 +40,7 @@ class FoodRepository(
             > {
         return foodApiService
             .getPopularFoods(
-                limit = limit
+                limit = limit, city = city
             )
     }
 

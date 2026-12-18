@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -257,24 +258,23 @@ fun CustomerHomeSearchField(
             Surface(
                 modifier =
                     Modifier
-                        .size(
-                            50.dp
-                        )
+                        .width(88.dp)
+                        .height(64.dp)
                         .clickable(
                             onClick =
                                 onRecommendationClick
                         ),
                 shape =
-                    CircleShape,
+                    RoundedCornerShape(16.dp),
                 color =
                     CustomerHomeColors
                         .DeepOlive,
                 shadowElevation =
                     2.dp
             ) {
-                Box(
-                    contentAlignment =
-                        Alignment.Center
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center
                 ) {
                     Icon(
                         painter =
@@ -284,7 +284,7 @@ fun CustomerHomeSearchField(
                                         .ic_customer_ai_sparkle
                             ),
                         contentDescription =
-                            "Akıllı Öneri",
+                            "Yapay Zeka Asistanı",
                         tint =
                             BrandColors.WarmYellow,
                         modifier =
@@ -292,6 +292,8 @@ fun CustomerHomeSearchField(
                                 23.dp
                             )
                     )
+                    Text("Yapay Zeka", color = Color.White, style = MaterialTheme.typography.labelSmall)
+                    Text("Asistanı", color = Color.White, style = MaterialTheme.typography.labelSmall)
                 }
             }
         }

@@ -1,4 +1,4 @@
-﻿param(
+param(
     [Parameter(Mandatory = $true)][string]$FixtureFile,
     [string]$Serial = 'emulator-5554',
     [string]$Adb = 'C:\Users\edasu\AppData\Local\Android\Sdk\platform-tools\adb.exe',
@@ -29,7 +29,7 @@ try {
     $results = & $Adb -s $Serial shell am instrument -w -r -e class com.homemadefood.app.ExternalDeliveryInstrumentedTest -e fixture $encoded com.homemadefood.app.test/androidx.test.runner.AndroidJUnitRunner 2>&1
     $results | Tee-Object -FilePath (Join-Path $output 'instrumentation-results.txt')
     $joined = $results | Out-String
-    if ($joined -notmatch 'OK \(7 tests\)' -or $joined -match 'FAILURES!!!|INSTRUMENTATION_FAILED') {
+    if ($joined -notmatch 'OK \(11 tests\)' -or $joined -match 'FAILURES!!!|INSTRUMENTATION_FAILED') {
         throw 'Pixel7 courier UI checks failed; inspect the instrumentation result file.'
     }
 } finally {

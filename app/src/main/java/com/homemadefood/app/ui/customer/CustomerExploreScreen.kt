@@ -1054,7 +1054,7 @@ private fun ExploreSearchField(
                                     .ic_customer_ai_sparkle
                         ),
                     contentDescription =
-                        "Akıllı Öneri",
+                        "Yapay Zeka Asistanı",
                     tint =
                         CustomerHomeColors
                             .Gold,

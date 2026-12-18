@@ -27,7 +27,8 @@ interface StorefrontApiService {
     @GET("api/Producer/storefronts/popular")
     suspend fun getPopularStorefronts(
         @Query("limit")
-        limit: Int = 6
+        limit: Int = 6,
+        @Query("city") city: String? = null
     ): Response<
             ApiResponse<
                     List<PopularProducerStorefrontResponse>

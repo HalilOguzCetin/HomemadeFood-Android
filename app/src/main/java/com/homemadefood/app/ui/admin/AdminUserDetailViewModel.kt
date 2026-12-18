@@ -201,6 +201,9 @@ class AdminUserDetailViewModel(
                                 errorMessage = null
                             )
                     } else {
+                        if (response.code() == 401 || response.code() == 403) {
+                            _uiState.value = _uiState.value.copy(user = null)
+                        }
                         showUpdateError(
                             parseErrorMessage(
                                 response.errorBody()
