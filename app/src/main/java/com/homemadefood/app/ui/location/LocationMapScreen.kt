@@ -3,7 +3,9 @@ package com.homemadefood.app.ui.location
 import com.homemadefood.app.ui.components.AppCard as Card
 import com.homemadefood.app.ui.components.AppOutlinedButton as OutlinedButton
 import com.homemadefood.app.ui.components.AppButton as Button
+import android.Manifest
 import android.content.Context
+import android.content.pm.PackageManager
 import android.location.Location
 import android.location.LocationManager
 import android.os.Build
@@ -206,7 +208,7 @@ fun LocationMapScreen(
 
             val location =
                 withTimeoutOrNull(20_000L) {
-                    fusedLocationClient.awaitCurrentLocation(priority)
+                    fusedLocationClient.awaitCurrentLocation(context, priority)
                 }
 
             if (location == null) {
@@ -620,6 +622,7 @@ private fun StatusCard(
 
 private suspend fun FusedLocationProviderClient
         .awaitCurrentLocation(
+    context: Context,
     priority: Int
 ): Location? =
     suspendCancellableCoroutine {
@@ -633,6 +636,14 @@ private suspend fun FusedLocationProviderClient
                 cancellationTokenSource
                     .cancel()
             }
+
+        // Permission can change while the map is loading.
+        if (context.checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED &&
+            context.checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED
+        ) {
+            continuation.resumeWithException(SecurityException("Location permission revoked"))
+            return@suspendCancellableCoroutine
+        }
 
         try {
             getCurrentLocation(
@@ -663,7 +674,7 @@ private suspend fun FusedLocationProviderClient
                             )
                     }
                 }
-        } catch (error: Exception) {
+        } catch (error: SecurityException) {
             if (
                 continuation.isActive
             ) {

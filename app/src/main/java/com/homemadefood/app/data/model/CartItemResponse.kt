@@ -10,5 +10,6 @@ data class CartItemResponse(
     val isUnitTypeCurrent: Boolean,
     val quantity: Int,
     val lineTotal: Double,
-    val isAvailable: Boolean
+    val isAvailable: Boolean,
+    val minimumOrderLeadTimeMinutes: Int = 0
 )

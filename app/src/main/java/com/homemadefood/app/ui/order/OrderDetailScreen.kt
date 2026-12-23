@@ -144,6 +144,10 @@ fun OrderDetailScreen(
             else -> {
                 val order = uiState.order
                 val orderStatus = order.orderStatus
+                val plannedDeliveryTime =
+                    formatRequestedDeliveryAtTurkeyTime(
+                        order.requestedDeliveryAtUtc
+                    )
 
                 LazyColumn(
                     modifier = modifier
@@ -185,6 +189,16 @@ fun OrderDetailScreen(
                             OrderStatusBanner(
                                 status = orderStatus
                             )
+
+                            if (plannedDeliveryTime != null) {
+                                Spacer(
+                                    modifier = Modifier.height(14.dp)
+                                )
+
+                                PlannedDeliveryTimeCard(
+                                    plannedDeliveryTime = plannedDeliveryTime
+                                )
+                            }
 
                             if (!uiState.actionMessage.isNullOrBlank()) {
                                 Spacer(
@@ -449,6 +463,41 @@ private fun OrderIdentityCard(
                     fontWeight = FontWeight.Bold
                 )
             }
+        }
+    }
+}
+
+@Composable
+private fun PlannedDeliveryTimeCard(
+    plannedDeliveryTime: String
+) {
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(22.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = CustomerHomeColors.OliveSoft
+        )
+    ) {
+        Column(
+            modifier = Modifier.padding(18.dp)
+        ) {
+            Text(
+                text = "Planlanan Teslimat",
+                color = CustomerHomeColors.DeepOlive,
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold
+            )
+
+            Spacer(
+                modifier = Modifier.height(6.dp)
+            )
+
+            Text(
+                text = "$plannedDeliveryTime (Türkiye saati)",
+                color = CustomerHomeColors.DeepOlive,
+                style = MaterialTheme.typography.bodyMedium,
+                fontWeight = FontWeight.Medium
+            )
         }
     }
 }

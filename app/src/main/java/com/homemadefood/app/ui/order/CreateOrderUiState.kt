@@ -20,6 +20,9 @@ data class CreateOrderUiState(
 
     val customerNote: String = "",
 
+    // ISO-8601 UTC (örn. 2026-12-15T15:00:00Z), null = anlık sipariş.
+    val requestedDeliveryAtUtc: String? = null,
+
     val isCreatingOrder: Boolean = false,
 
     val createdOrder: OrderResponse? = null,

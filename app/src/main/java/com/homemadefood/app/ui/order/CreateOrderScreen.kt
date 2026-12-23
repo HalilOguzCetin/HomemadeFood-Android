@@ -22,6 +22,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import android.app.DatePickerDialog
+import android.app.TimePickerDialog
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -32,6 +34,8 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -49,6 +53,12 @@ import com.homemadefood.app.ui.components.FoodImage
 import com.homemadefood.app.ui.customer.CustomerHomeColors
 import com.homemadefood.app.ui.customer.CustomerHomeTheme
 import java.util.Locale
+import java.util.Calendar
+import java.time.Instant
+import java.time.LocalDate
+import java.time.LocalDateTime
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
 
 @Composable
 fun CreateOrderScreen(
@@ -63,6 +73,7 @@ fun CreateOrderScreen(
     onAddressSelected: (Int) -> Unit,
     onPaymentMethodSelected: (String) -> Unit,
     onCustomerNoteChange: (String) -> Unit,
+    onRequestedDeliveryTimeSelected: (String?) -> Unit,
     onCreateOrderClick: () -> Unit,
     onReturnHomeClick: () -> Unit,
     modifier: Modifier = Modifier
@@ -74,6 +85,7 @@ fun CreateOrderScreen(
                     orderId = uiState.createdOrder.orderId,
                     totalPrice = uiState.createdOrder.totalPrice,
                     status = uiState.createdOrder.status,
+                    requestedDeliveryAtUtc = uiState.createdOrder.requestedDeliveryAtUtc,
                     onReturnHomeClick = onReturnHomeClick,
                     modifier = modifier
                 )
@@ -125,6 +137,29 @@ fun CreateOrderScreen(
                     cart?.items?.any {
                         !it.isUnitTypeCurrent
                     } == true
+
+                val minimumLeadTimeMinutes =
+                    cart?.items?.maxOfOrNull {
+                        it.minimumOrderLeadTimeMinutes
+                    }?.coerceAtLeast(0) ?: 0
+
+                val selectedDeliveryInstant =
+                    remember(uiState.requestedDeliveryAtUtc) {
+                        uiState.requestedDeliveryAtUtc?.let { value ->
+                            runCatching { Instant.parse(value) }.getOrNull()
+                        }
+                    }
+
+                val deliveryTimeIsValid =
+                    if (selectedDeliveryInstant == null) {
+                        minimumLeadTimeMinutes == 0
+                    } else {
+                        val now = Instant.now()
+                        selectedDeliveryInstant.isAfter(now) &&
+                                !selectedDeliveryInstant.isBefore(
+                                    now.plusSeconds(minimumLeadTimeMinutes.toLong() * 60L)
+                                )
+                    }
 
                 Column(
                     modifier = modifier
@@ -199,6 +234,15 @@ fun CreateOrderScreen(
                             Spacer(Modifier.height(14.dp))
                         }
 
+                        DeliveryTimeSection(
+                            minimumLeadTimeMinutes = minimumLeadTimeMinutes,
+                            requestedDeliveryAtUtc = uiState.requestedDeliveryAtUtc,
+                            enabled = !uiState.isCreatingOrder,
+                            onRequestedDeliveryTimeSelected = onRequestedDeliveryTimeSelected
+                        )
+
+                        Spacer(Modifier.height(14.dp))
+
                         PaymentSection(
                             selectedPaymentMethod = uiState.paymentMethod,
                             enabled = !uiState.isCreatingOrder,
@@ -258,6 +302,7 @@ fun CreateOrderScreen(
                                         it.isAvailable &&
                                                 it.isUnitTypeCurrent
                                     } &&
+                                    deliveryTimeIsValid &&
                                     uiState.selectedAddressId != null,
                         onCreateOrderClick = onCreateOrderClick
                     )
@@ -605,6 +650,151 @@ private fun CheckoutProductRow(
             color = CustomerHomeColors.Terracotta,
             fontWeight = FontWeight.Bold
         )
+    }
+}
+
+@Composable
+private fun DeliveryTimeSection(
+    minimumLeadTimeMinutes: Int,
+    requestedDeliveryAtUtc: String?,
+    enabled: Boolean,
+    onRequestedDeliveryTimeSelected: (String?) -> Unit
+) {
+    val context = LocalContext.current
+    val turkeyZone = remember { ZoneId.of("Europe/Istanbul") }
+    val formatter = remember {
+        DateTimeFormatter.ofPattern(
+            "dd MMMM yyyy, HH:mm",
+            Locale("tr", "TR")
+        ).withZone(turkeyZone)
+    }
+    val chosenInstant = remember(requestedDeliveryAtUtc) {
+        requestedDeliveryAtUtc?.let { value ->
+            runCatching { Instant.parse(value) }.getOrNull()
+        }
+    }
+    val isRequired = minimumLeadTimeMinutes > 0
+    val now = Instant.now()
+    val isChosenTimeValid = chosenInstant?.let { chosen ->
+        chosen.isAfter(now) &&
+                !chosen.isBefore(now.plusSeconds(minimumLeadTimeMinutes.toLong() * 60L))
+    } ?: false
+    val leadHours = minimumLeadTimeMinutes / 60
+    val leadRemainder = minimumLeadTimeMinutes % 60
+    val leadDescription = buildString {
+        if (leadHours > 0) append("$leadHours saat")
+        if (leadRemainder > 0) {
+            if (isNotEmpty()) append(" ")
+            append("$leadRemainder dakika")
+        }
+    }
+
+    SectionCard {
+        SectionTitle(
+            title = "Teslimat Zamanı",
+            leadingText = "◷",
+            trailingText = if (isRequired) "Zorunlu" else "İsteğe bağlı"
+        )
+
+        Spacer(Modifier.height(8.dp))
+
+        Text(
+            text = if (isRequired) {
+                "Bu sipariş için en az $leadDescription önceden teslimat zamanı seçmelisiniz."
+            } else {
+                "İsterseniz teslimat için ileri bir tarih ve saat seçebilirsiniz. Seçmezseniz normal sipariş oluşturulur."
+            },
+            style = MaterialTheme.typography.bodyMedium,
+            color = CustomerHomeColors.TextMuted
+        )
+
+        Spacer(Modifier.height(12.dp))
+
+        Button(
+            onClick = {
+                val suggested = (chosenInstant
+                    ?: Instant.now().plusSeconds(
+                        minimumLeadTimeMinutes.toLong() * 60L + 1800L
+                    )).atZone(turkeyZone)
+
+                val dateDialog = DatePickerDialog(
+                    context,
+                    { _, year, month, day ->
+                        val pickedDate = LocalDate.of(year, month + 1, day)
+                        TimePickerDialog(
+                            context,
+                            { _, hour, minute ->
+                                val selected = LocalDateTime.of(
+                                    pickedDate.year,
+                                    pickedDate.monthValue,
+                                    pickedDate.dayOfMonth,
+                                    hour,
+                                    minute
+                                )
+                                // Ekranda Türkiye saati; API'de Z/UTC gönderilir.
+                                val utcString = selected
+                                    .atZone(turkeyZone)
+                                    .toInstant()
+                                    .toString()
+                                onRequestedDeliveryTimeSelected(utcString)
+                            },
+                            suggested.hour,
+                            suggested.minute,
+                            true
+                        ).show()
+                    },
+                    suggested.year,
+                    suggested.monthValue - 1,
+                    suggested.dayOfMonth
+                )
+                val todayStart = Calendar.getInstance().apply {
+                    set(Calendar.HOUR_OF_DAY, 0)
+                    set(Calendar.MINUTE, 0)
+                    set(Calendar.SECOND, 0)
+                    set(Calendar.MILLISECOND, 0)
+                }.timeInMillis
+                dateDialog.datePicker.minDate = todayStart
+                dateDialog.show()
+            },
+            enabled = enabled,
+            modifier = Modifier.fillMaxWidth(),
+            colors = ButtonDefaults.buttonColors(
+                containerColor = CustomerHomeColors.DeepOlive
+            ),
+            shape = RoundedCornerShape(14.dp)
+        ) {
+            Text(if (chosenInstant == null) "Tarih ve Saat Seç" else "Tarih ve Saati Değiştir")
+        }
+
+        if (chosenInstant != null) {
+            Spacer(Modifier.height(10.dp))
+            Text(
+                text = "Seçilen: ${formatter.format(chosenInstant)} (Türkiye saati)",
+                style = MaterialTheme.typography.bodyMedium,
+                color = CustomerHomeColors.DeepOlive,
+                fontWeight = FontWeight.SemiBold
+            )
+            TextButton(
+                onClick = { onRequestedDeliveryTimeSelected(null) },
+                enabled = enabled
+            ) {
+                Text("Seçimi Temizle")
+            }
+            if (!isChosenTimeValid) {
+                Text(
+                    text = "Seçilen saat uygun değil. En az $leadDescription sonrasını seçin.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = CustomerHomeColors.Error
+                )
+            }
+        } else if (isRequired) {
+            Spacer(Modifier.height(10.dp))
+            Text(
+                text = "Devam etmek için teslimat tarihi ve saati seçmelisiniz.",
+                style = MaterialTheme.typography.bodySmall,
+                color = CustomerHomeColors.Error
+            )
+        }
     }
 }
 
@@ -1034,6 +1224,7 @@ private fun OrderSuccessContent(
     orderId: Int,
     totalPrice: Double,
     status: String,
+    requestedDeliveryAtUtc: String?,
     onReturnHomeClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -1093,6 +1284,23 @@ private fun OrderSuccessContent(
             style = MaterialTheme.typography.bodyMedium,
             color = CustomerHomeColors.TextMuted
         )
+
+        if (!requestedDeliveryAtUtc.isNullOrBlank()) {
+            val scheduled = runCatching {
+                val turkeyZone = ZoneId.of("Europe/Istanbul")
+                DateTimeFormatter.ofPattern(
+                    "dd MMMM yyyy, HH:mm", Locale("tr", "TR")
+                ).withZone(turkeyZone).format(Instant.parse(requestedDeliveryAtUtc))
+            }.getOrNull()
+            if (scheduled != null) {
+                Spacer(Modifier.height(8.dp))
+                Text(
+                    text = "Planlanan teslimat: $scheduled (Türkiye saati)",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = CustomerHomeColors.DeepOlive
+                )
+            }
+        }
 
         Spacer(Modifier.height(26.dp))
 

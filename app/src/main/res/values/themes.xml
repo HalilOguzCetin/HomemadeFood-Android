@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <style name="Theme.HomemadeFood" parent="android:Theme.Material.Light.NoActionBar">
+    <style name="Base.Theme.HomemadeFood" parent="android:Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">@color/brand_background</item>
         <item name="android:colorAccent">@color/brand_primary</item>
         <item name="android:windowLightStatusBar">true</item>
-        <item name="android:windowLightNavigationBar">true</item>
     </style>
+
+    <style name="Theme.HomemadeFood" parent="Base.Theme.HomemadeFood" />
 </resources>

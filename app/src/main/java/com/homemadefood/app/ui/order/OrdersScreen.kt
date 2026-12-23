@@ -351,6 +351,10 @@ private fun OrderCard(
     onCancelClick: () -> Unit
 ) {
     val orderStatus = order.orderStatus
+    val plannedDeliveryTime =
+        formatRequestedDeliveryAtTurkeyTime(
+            order.requestedDeliveryAtUtc
+        )
 
     Card(
         modifier = Modifier
@@ -409,6 +413,19 @@ private fun OrderCard(
                     style = MaterialTheme.typography.headlineMedium,
                     color = CustomerHomeColors.DeepOlive,
                     fontWeight = FontWeight.Bold
+                )
+            }
+
+            if (plannedDeliveryTime != null) {
+                Spacer(
+                    modifier = Modifier.height(10.dp)
+                )
+
+                Text(
+                    text = "Planlanan teslimat: $plannedDeliveryTime (Türkiye saati)",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = CustomerHomeColors.Olive,
+                    fontWeight = FontWeight.SemiBold
                 )
             }
 
