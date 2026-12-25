@@ -21,6 +21,7 @@ data class ProducerOrderResponse(
     val totalPrice: Double,
 
     val status: String,
+    val requestedDeliveryAtUtc: String? = null,
 
     val createdAt: String,
     val statusUpdatedAt: String,
