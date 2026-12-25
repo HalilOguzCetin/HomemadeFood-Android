@@ -2218,6 +2218,11 @@ private fun NavGraphBuilder.createOrderDestination(
                     .updateCustomerNote(value)
             },
 
+            onRequestedDeliveryTimeSelected = { utcDateTime ->
+                createOrderViewModel
+                    .selectRequestedDeliveryTime(utcDateTime)
+            },
+
             onCreateOrderClick = {
                 /*
                  * UI yalnız profile guard geçtiğinde bu

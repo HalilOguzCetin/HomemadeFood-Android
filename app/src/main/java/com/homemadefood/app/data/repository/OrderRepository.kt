@@ -16,15 +16,16 @@ class OrderRepository(
     suspend fun createOrder(
         addressId: Int,
         paymentMethod: String,
-        customerNote: String
+        customerNote: String,
+        requestedDeliveryAtUtc: String? = null
     ): Response<ApiResponse<OrderResponse>> {
 
         val request =
             CreateOrderRequest(
                 addressId = addressId,
                 paymentMethod = paymentMethod,
-                customerNote =
-                    customerNote.trim()
+                customerNote = customerNote.trim(),
+                requestedDeliveryAtUtc = requestedDeliveryAtUtc
             )
 
         return orderApiService

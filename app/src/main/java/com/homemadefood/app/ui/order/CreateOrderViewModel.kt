@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.homemadefood.app.data.local.DeliveryAddressSelectionManager
 import com.homemadefood.app.data.local.SessionManager
 import com.homemadefood.app.data.model.PaymentMethods
+import com.homemadefood.app.data.model.CartResponse
 import com.homemadefood.app.data.repository.AddressRepository
 import com.homemadefood.app.data.repository.CartRepository
 import com.homemadefood.app.data.repository.OrderRepository
@@ -17,6 +18,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import java.io.IOException
+import java.time.Instant
 
 class CreateOrderViewModel(
     private val cartRepository: CartRepository,
@@ -261,6 +263,19 @@ class CreateOrderViewModel(
             )
     }
 
+    fun selectRequestedDeliveryTime(
+        requestedDeliveryAtUtc: String?
+    ) {
+        if (_uiState.value.isCreatingOrder || _uiState.value.isLoading) {
+            return
+        }
+        _uiState.value =
+            _uiState.value.copy(
+                requestedDeliveryAtUtc = requestedDeliveryAtUtc,
+                errorMessage = null
+            )
+    }
+
     fun createOrder() {
         if (
             _uiState.value.isCreatingOrder ||
@@ -274,6 +289,9 @@ class CreateOrderViewModel(
 
         val selectedAddressId =
             _uiState.value.selectedAddressId
+
+        val selectedDeliveryAtUtc =
+            _uiState.value.requestedDeliveryAtUtc
 
         when {
             cart == null ||
@@ -311,6 +329,16 @@ class CreateOrderViewModel(
 
                 return
             }
+        }
+
+        // UI'deki buton engeline ek olarak gönderim öncesi kontrol.
+        val deliveryTimeError = validateDeliveryTime(
+            cart = cart,
+            requestedDeliveryAtUtc = selectedDeliveryAtUtc
+        )
+        if (deliveryTimeError != null) {
+            showError(deliveryTimeError)
+            return
         }
 
         viewModelScope.launch {
@@ -381,13 +409,31 @@ class CreateOrderViewModel(
                     return@launch
                 }
 
+                if (latestCart.items.any { !it.isUnitTypeCurrent || !it.isAvailable }) {
+                    showError(
+                        "Sepette satış durumu veya birimi değişmiş ürün var. Sepeti yenileyin."
+                    )
+                    return@launch
+                }
+
+                // Sepet yeniden getirildiğinde lead-time değişmiş olabilir.
+                val latestDeliveryTimeError = validateDeliveryTime(
+                    cart = latestCart,
+                    requestedDeliveryAtUtc = selectedDeliveryAtUtc
+                )
+                if (latestDeliveryTimeError != null) {
+                    showError(latestDeliveryTimeError)
+                    return@launch
+                }
+
                 val response =
                     orderRepository.createOrder(
                         addressId = selectedAddressId,
                         paymentMethod =
                             _uiState.value.paymentMethod,
                         customerNote =
-                            _uiState.value.customerNote
+                            _uiState.value.customerNote,
+                        requestedDeliveryAtUtc = selectedDeliveryAtUtc
                     )
 
                 val responseBody =
@@ -423,6 +469,38 @@ class CreateOrderViewModel(
                 )
             }
         }
+    }
+
+    private fun validateDeliveryTime(
+        cart: CartResponse,
+        requestedDeliveryAtUtc: String?
+    ): String? {
+        val leadMinutes = cart.items.maxOfOrNull {
+            it.minimumOrderLeadTimeMinutes
+        }?.coerceAtLeast(0) ?: 0
+
+        if (requestedDeliveryAtUtc.isNullOrBlank()) {
+            return if (leadMinutes > 0) {
+                "Bu yemek için en az ${leadMinutes} dakika önceden teslimat saati seçmelisiniz."
+            } else {
+                null
+            }
+        }
+
+        val requestedInstant = try {
+            Instant.parse(requestedDeliveryAtUtc)
+        } catch (_: Exception) {
+            return "Teslimat tarihini ve saatini yeniden seçin."
+        }
+
+        val now = Instant.now()
+        if (!requestedInstant.isAfter(now)) {
+            return "Teslimat zamanı gelecekte olmalıdır."
+        }
+        if (requestedInstant.isBefore(now.plusSeconds(leadMinutes.toLong() * 60L))) {
+            return "Seçilen teslimat saati en az ${leadMinutes} dakika sonrası olmalıdır."
+        }
+        return null
     }
 
     fun resetCreatedOrder() {

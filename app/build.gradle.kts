@@ -26,8 +26,21 @@ android {
             "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    val debugApiUrl = providers.gradleProperty("homemadefood.debugApiBaseUrl")
+        .orElse("http://10.0.2.2:5062/").get()
+    val releaseApiUrl = providers.gradleProperty("homemadefood.releaseApiBaseUrl")
+        .orElse("https://example.invalid/").get()
+    require(debugApiUrl.endsWith("/")) { "Debug API URL must end with /" }
+    require(releaseApiUrl.startsWith("https://") && releaseApiUrl.endsWith("/")) {
+        "Release API URL must use HTTPS and end with /"
+    }
+
     buildTypes {
+        debug {
+            buildConfigField("String", "API_BASE_URL", "\"$debugApiUrl\"")
+        }
         release {
+            buildConfigField("String", "API_BASE_URL", "\"$releaseApiUrl\"")
             isMinifyEnabled = false
 
             proguardFiles(

@@ -26,6 +26,9 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.homemadefood.app.data.model.ProducerOrderResponse
+import com.homemadefood.app.data.model.OrderItemResponse
+import com.homemadefood.app.data.model.FoodProductionOptions
+import com.homemadefood.app.ui.order.formatRequestedDeliveryAtTurkeyTime
 import java.time.LocalDateTime
 import java.time.OffsetDateTime
 import java.time.format.DateTimeFormatter
@@ -288,6 +291,15 @@ private fun ProducerOrderCard(
                     )
             )
 
+            formatRequestedDeliveryAtTurkeyTime(
+                order.requestedDeliveryAtUtc
+            )?.let { plannedDeliveryTime ->
+                ProducerOrderInformationRow(
+                    title = "Planlanan teslimat",
+                    value = "$plannedDeliveryTime (Türkiye saati)"
+                )
+            }
+
             Spacer(
                 modifier = Modifier.height(12.dp)
             )
@@ -370,7 +382,7 @@ private fun ProducerOrderCard(
                 ) {
                     Text(
                         text =
-                            "${item.foodName} × ${item.quantity}",
+                            "${item.foodName} × ${formatProducerOrderQuantity(item)}",
 
                         style =
                             MaterialTheme.typography.bodyMedium
@@ -477,7 +489,7 @@ private fun ProducerOrderActionSection(
     }
 
     if (hasCourierDelivery && status in listOf(OrderStatus.READY, OrderStatus.OUT_FOR_DELIVERY)) {
-        Text("Bu siparişin teslimat durumunu dış teslimat sağlayıcısı günceller.")
+        Text("Teslimat adımları bu ekrandan değiştirilmez. Sunum modunda adımları yönetici ilerletir.")
         return
     }
 
@@ -633,6 +645,9 @@ private fun getProducerOrderStatusColor(
         MaterialTheme.colorScheme.onSurface
 }
 
+
+internal fun formatProducerOrderQuantity(item: OrderItemResponse): String =
+    "${item.quantity} ${FoodProductionOptions.unitDisplayName(item.unitType)}"
 
 private fun formatProducerOrderPrice(
     price: Double
