@@ -15,9 +15,11 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -39,6 +41,8 @@ import com.homemadefood.app.ui.components.AppErrorState
 import com.homemadefood.app.ui.components.AppInlineMessage
 import com.homemadefood.app.ui.components.AppLoadingState
 import com.homemadefood.app.ui.components.AppMessageType
+import com.homemadefood.app.ui.theme.BrandColors
+import androidx.compose.foundation.background
 
 @Composable
 fun ProducerOrdersScreen(
@@ -56,26 +60,14 @@ fun ProducerOrdersScreen(
     Column(
         modifier = modifier
             .fillMaxSize()
+            .background(BrandColors.Background)
             .padding(20.dp)
     ) {
-        TextButton(
-            onClick = onBackClick
-        ) {
-            Text("← Üretici Paneline Dön")
-        }
-
-        Spacer(
-            modifier = Modifier.height(6.dp)
-        )
-
-        Text(
-            text = "Gelen Siparişler",
-            style = MaterialTheme.typography.headlineMedium
-        )
-
-        Text(
-            text = "Siparişleri görüntüleyebilir ve durumlarını yönetebilirsiniz.",
-            style = MaterialTheme.typography.bodyMedium
+        ProducerScreenHeader(
+            title = "Gelen siparişler",
+            description =
+                "Siparişleri ve hazırlık aşamalarını buradan yönetin.",
+            onBackClick = onBackClick
         )
 
         Spacer(
@@ -232,18 +224,22 @@ private fun ProducerOrderCard(
                         MaterialTheme.typography.titleLarge
                 )
 
-                Text(
-                    text =
-                        order.orderStatus.displayName,
-
-                    color =
-                        getProducerOrderStatusColor(
-                            order.orderStatus
+                val statusColor =
+                    getProducerOrderStatusColor(order.orderStatus)
+                Surface(
+                    shape = RoundedCornerShape(50.dp),
+                    color = statusColor.copy(alpha = 0.12f)
+                ) {
+                    Text(
+                        text = order.orderStatus.displayName,
+                        modifier = Modifier.padding(
+                            horizontal = 10.dp,
+                            vertical = 6.dp
                         ),
-
-                    style =
-                        MaterialTheme.typography.titleSmall
-                )
+                        color = statusColor,
+                        style = MaterialTheme.typography.labelLarge
+                    )
+                }
             }
 
             Spacer(

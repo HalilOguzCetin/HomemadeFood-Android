@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -27,9 +28,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.homemadefood.app.data.model.FoodResponse
+import com.homemadefood.app.data.model.FoodProductionOptions
+import com.homemadefood.app.ui.components.FoodImage
 import com.homemadefood.app.ui.components.AppEmptyState
 import com.homemadefood.app.ui.components.AppErrorState
 import com.homemadefood.app.ui.components.AppLoadingState
+import com.homemadefood.app.ui.theme.BrandColors
+import androidx.compose.foundation.background
 import java.util.Locale
 
 @Composable
@@ -45,32 +50,14 @@ fun ProducerFoodsScreen(
     Column(
         modifier = modifier
             .fillMaxSize()
+            .background(BrandColors.Background)
             .padding(20.dp)
     ) {
-        TextButton(
-            onClick = onBackClick
-        ) {
-            Text("← Üretici Paneline Dön")
-        }
-
-        Spacer(
-            modifier = Modifier.height(6.dp)
-        )
-
-        Text(
-            text = "Yemeklerim",
-            style = MaterialTheme.typography.headlineMedium
-        )
-
-        Spacer(
-            modifier = Modifier.height(6.dp)
-        )
-
-        Text(
-            text =
-                "Yemeklerinizi düzenleyebilir, satıştan kaldırabilir veya yeniden satışa açabilirsiniz.",
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
+        ProducerScreenHeader(
+            title = "Yemeklerim",
+            description =
+                "Menünüzü düzenleyin ve yemeklerin satış durumunu yönetin.",
+            onBackClick = onBackClick
         )
 
         Spacer(
@@ -216,6 +203,17 @@ private fun ProducerFoodCard(
         Column(
             modifier = Modifier.padding(16.dp)
         ) {
+            FoodImage(
+                imageUrl = food.imageUrl,
+                contentDescription = food.name,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(144.dp)
+                    .clip(RoundedCornerShape(16.dp))
+            )
+
+            Spacer(Modifier.height(14.dp))
+
             Row(
                 modifier = Modifier.fillMaxWidth(),
 
@@ -304,6 +302,12 @@ private fun ProducerFoodCard(
                 title = "Hazırlama süresi",
                 value =
                     "${food.preparationTimeMinutes} dakika"
+            )
+
+            ProducerFoodInformationRow(
+                title = "Günlük kapasite",
+                value =
+                    "${food.dailyCapacity} ${FoodProductionOptions.unitDisplayName(food.unitType)}"
             )
 
             ProducerFoodInformationRow(
