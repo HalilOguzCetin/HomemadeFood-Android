@@ -40,6 +40,7 @@ import androidx.compose.ui.unit.dp
 import com.homemadefood.app.data.model.ProducerAvailabilityMode
 import com.homemadefood.app.data.model.ProducerBusinessHourResponse
 import com.homemadefood.app.data.model.UpdateProducerBusinessHourRequest
+import com.homemadefood.app.ui.theme.BrandColors
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 import java.time.format.DateTimeParseException
@@ -110,6 +111,7 @@ fun ProducerAvailabilityScreen(
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
+        containerColor = BrandColors.Background,
 
         snackbarHost = {
             SnackbarHost(
@@ -221,42 +223,12 @@ fun ProducerAvailabilityScreen(
                                 bottom = 28.dp
                             )
                 ) {
-                    TextButton(
-                        onClick = onBackClick,
-                        enabled = !uiState.isBusy
-                    ) {
-                        Text("← Üretici Paneline Dön")
-                    }
-
-                    Spacer(
-                        modifier =
-                            Modifier.height(4.dp)
-                    )
-
-                    Text(
-                        text =
-                            "İşletme Çalışma Saatleri",
-
-                        style =
-                            MaterialTheme.typography
-                                .headlineMedium,
-
-                        fontWeight =
-                            FontWeight.Bold
-                    )
-
-                    Spacer(
-                        modifier =
-                            Modifier.height(6.dp)
-                    )
-
-                    Text(
-                        text =
-                            "İşletmenizin otomatik çalışma saatlerini ve geçici açık/kapalı durumunu yönetin.",
-
-                        style =
-                            MaterialTheme.typography
-                                .bodyMedium
+                    ProducerScreenHeader(
+                        title = "Çalışma saatleri",
+                        description =
+                            "Haftalık programınızı ve geçici açık/kapalı durumunu yönetin.",
+                        onBackClick = onBackClick,
+                        backEnabled = !uiState.isBusy
                     )
 
                     Spacer(
