@@ -26,6 +26,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.homemadefood.app.data.model.FoodResponse
 import com.homemadefood.app.data.model.FoodProductionOptions
@@ -226,6 +227,8 @@ private fun ProducerFoodCard(
                 Text(
                     text = food.name,
                     modifier = Modifier.weight(1f),
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
                     style =
                         MaterialTheme.typography.titleLarge
                 )
