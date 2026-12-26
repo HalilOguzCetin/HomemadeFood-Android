@@ -5,6 +5,7 @@ import com.homemadefood.app.ui.components.AppCard as Card
 import com.homemadefood.app.ui.components.AppOutlinedButton as OutlinedButton
 import com.homemadefood.app.ui.components.AppButton as Button
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -16,7 +17,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.FilterChip
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
@@ -289,51 +290,58 @@ fun ProducerAvailabilityScreen(
                         ProducerAvailabilityMode
                             .entries
                             .forEach { mode ->
-
-                                FilterChip(
-                                    selected =
-                                        selectedMode ==
-                                                mode,
-
+                                val isSelected =
+                                    selectedMode == mode
+                                Card(
                                     onClick = {
                                         onModeChange(
                                             mode
                                         )
                                     },
-
                                     enabled =
                                         !uiState
                                             .isUpdatingMode,
-
-                                    label = {
-                                        Column {
-                                            Text(
-                                                text =
-                                                    mode.displayName,
-
-                                                fontWeight =
-                                                    FontWeight
-                                                        .SemiBold
-                                            )
-
-                                            Text(
-                                                text =
-                                                    modeDescription(
-                                                        mode
-                                                    ),
-
-                                                style =
-                                                    MaterialTheme
-                                                        .typography
-                                                        .bodySmall
-                                            )
-                                        }
-                                    },
-
                                     modifier =
                                         Modifier
-                                            .fillMaxWidth()
-                                )
+                                            .fillMaxWidth(),
+                                    colors =
+                                        CardDefaults.cardColors(
+                                            containerColor =
+                                                if (isSelected) {
+                                                    BrandColors.MintSoft
+                                                } else {
+                                                    BrandColors.Surface
+                                                }
+                                        ),
+                                    border =
+                                        BorderStroke(
+                                            1.dp,
+                                            if (isSelected) {
+                                                BrandColors.MintDeep
+                                            } else {
+                                                BrandColors.Outline
+                                            }
+                                        )
+                                ) {
+                                    Column(
+                                        modifier =
+                                            Modifier.padding(16.dp),
+                                        verticalArrangement =
+                                            Arrangement.spacedBy(4.dp)
+                                    ) {
+                                        Text(
+                                            text = mode.displayName,
+                                            style = MaterialTheme.typography.titleMedium,
+                                            fontWeight = FontWeight.SemiBold,
+                                            color = BrandColors.Ink
+                                        )
+                                        Text(
+                                            text = modeDescription(mode),
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = BrandColors.Muted
+                                        )
+                                    }
+                                }
                             }
                     }
 
