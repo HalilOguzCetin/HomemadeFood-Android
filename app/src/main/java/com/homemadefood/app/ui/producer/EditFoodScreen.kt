@@ -38,6 +38,8 @@ import com.homemadefood.app.ui.components.AppInlineMessage
 import com.homemadefood.app.ui.components.AppLoadingState
 import com.homemadefood.app.ui.components.AppMessageType
 import com.homemadefood.app.ui.components.FoodImage
+import com.homemadefood.app.ui.theme.BrandColors
+import androidx.compose.foundation.background
 
 @Composable
 fun EditFoodScreen(
@@ -123,6 +125,7 @@ fun EditFoodScreen(
             Column(
                 modifier = modifier
                     .fillMaxSize()
+                    .background(BrandColors.Background)
                     .verticalScroll(
                         rememberScrollState()
                     )
@@ -131,23 +134,12 @@ fun EditFoodScreen(
                 verticalArrangement =
                     Arrangement.spacedBy(12.dp)
             ) {
-                TextButton(
-                    onClick = onBackClick,
-                    enabled = !uiState.isSaving
-                ) {
-                    Text("← Yemeklerime Dön")
-                }
-
-                Text(
-                    text = "Yemeği Düzenle",
-                    style =
-                        MaterialTheme.typography.headlineMedium
-                )
-
-                Text(
-                    text = "Yemek numarası: ${uiState.foodId}",
-                    style =
-                        MaterialTheme.typography.bodySmall
+                ProducerScreenHeader(
+                    title = "Yemeği düzenle",
+                    description = "Yemek #${uiState.foodId} · Satış ve üretim bilgileri",
+                    onBackClick = onBackClick,
+                    backLabel = "Yemeklerim",
+                    backEnabled = !uiState.isSaving
                 )
 
                 Text(

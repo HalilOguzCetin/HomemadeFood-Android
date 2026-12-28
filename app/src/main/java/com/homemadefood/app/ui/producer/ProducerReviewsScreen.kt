@@ -24,6 +24,8 @@ import com.homemadefood.app.ui.components.AppErrorState
 import com.homemadefood.app.ui.components.AppInlineMessage
 import com.homemadefood.app.ui.components.AppLoadingState
 import com.homemadefood.app.ui.components.AppMessageType
+import com.homemadefood.app.ui.theme.BrandColors
+import androidx.compose.foundation.background
 import java.time.LocalDateTime
 import java.time.OffsetDateTime
 import java.time.format.DateTimeFormatter
@@ -47,16 +49,14 @@ fun ProducerReviewsScreen(
         uiState.errorMessage != null -> {
             Column(
                 modifier = modifier.fillMaxSize()
+                    .background(BrandColors.Background)
+                    .padding(20.dp)
             ) {
-                TextButton(
-                    onClick = onBackClick,
-                    modifier = Modifier.padding(
-                        horizontal = 20.dp,
-                        vertical = 8.dp
-                    )
-                ) {
-                    Text("← Üretici Paneline Dön")
-                }
+                ProducerScreenHeader(
+                    title = "Değerlendirmelerim",
+                    description = "Müşteri puanları ve yorumları",
+                    onBackClick = onBackClick
+                )
 
                 AppErrorState(
                     message = uiState.errorMessage,
@@ -85,6 +85,7 @@ private fun ProducerReviewsContent(
     LazyColumn(
         modifier = modifier
             .fillMaxSize()
+            .background(BrandColors.Background)
             .padding(
                 horizontal = 20.dp,
                 vertical = 16.dp
@@ -94,29 +95,11 @@ private fun ProducerReviewsContent(
             Arrangement.spacedBy(14.dp)
     ) {
         item {
-            TextButton(
-                onClick = onBackClick
-            ) {
-                Text("← Üretici Paneline Dön")
-            }
-        }
-
-        item {
-            Text(
-                text = "Değerlendirmelerim",
-                style =
-                    MaterialTheme.typography
-                        .headlineMedium
-            )
-        }
-
-        item {
-            Text(
-                text =
-                    "Müşterilerinizin teslim edilen siparişler için yaptığı değerlendirmeler.",
-                style =
-                    MaterialTheme.typography
-                        .bodyLarge
+            ProducerScreenHeader(
+                title = "Değerlendirmelerim",
+                description =
+                    "Teslim edilen siparişler için müşteri yorumlarını inceleyin.",
+                onBackClick = onBackClick
             )
         }
 

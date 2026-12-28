@@ -5,6 +5,7 @@ import com.homemadefood.app.ui.components.AppCard as Card
 import com.homemadefood.app.ui.components.AppOutlinedButton as OutlinedButton
 import com.homemadefood.app.ui.components.AppButton as Button
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -16,7 +17,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.FilterChip
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
@@ -40,6 +41,7 @@ import androidx.compose.ui.unit.dp
 import com.homemadefood.app.data.model.ProducerAvailabilityMode
 import com.homemadefood.app.data.model.ProducerBusinessHourResponse
 import com.homemadefood.app.data.model.UpdateProducerBusinessHourRequest
+import com.homemadefood.app.ui.theme.BrandColors
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 import java.time.format.DateTimeParseException
@@ -110,6 +112,7 @@ fun ProducerAvailabilityScreen(
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
+        containerColor = BrandColors.Background,
 
         snackbarHost = {
             SnackbarHost(
@@ -221,42 +224,12 @@ fun ProducerAvailabilityScreen(
                                 bottom = 28.dp
                             )
                 ) {
-                    TextButton(
-                        onClick = onBackClick,
-                        enabled = !uiState.isBusy
-                    ) {
-                        Text("← Üretici Paneline Dön")
-                    }
-
-                    Spacer(
-                        modifier =
-                            Modifier.height(4.dp)
-                    )
-
-                    Text(
-                        text =
-                            "İşletme Çalışma Saatleri",
-
-                        style =
-                            MaterialTheme.typography
-                                .headlineMedium,
-
-                        fontWeight =
-                            FontWeight.Bold
-                    )
-
-                    Spacer(
-                        modifier =
-                            Modifier.height(6.dp)
-                    )
-
-                    Text(
-                        text =
-                            "İşletmenizin otomatik çalışma saatlerini ve geçici açık/kapalı durumunu yönetin.",
-
-                        style =
-                            MaterialTheme.typography
-                                .bodyMedium
+                    ProducerScreenHeader(
+                        title = "Çalışma saatleri",
+                        description =
+                            "Haftalık programınızı ve geçici açık/kapalı durumunu yönetin.",
+                        onBackClick = onBackClick,
+                        backEnabled = !uiState.isBusy
                     )
 
                     Spacer(
@@ -317,51 +290,58 @@ fun ProducerAvailabilityScreen(
                         ProducerAvailabilityMode
                             .entries
                             .forEach { mode ->
-
-                                FilterChip(
-                                    selected =
-                                        selectedMode ==
-                                                mode,
-
+                                val isSelected =
+                                    selectedMode == mode
+                                Card(
                                     onClick = {
                                         onModeChange(
                                             mode
                                         )
                                     },
-
                                     enabled =
                                         !uiState
                                             .isUpdatingMode,
-
-                                    label = {
-                                        Column {
-                                            Text(
-                                                text =
-                                                    mode.displayName,
-
-                                                fontWeight =
-                                                    FontWeight
-                                                        .SemiBold
-                                            )
-
-                                            Text(
-                                                text =
-                                                    modeDescription(
-                                                        mode
-                                                    ),
-
-                                                style =
-                                                    MaterialTheme
-                                                        .typography
-                                                        .bodySmall
-                                            )
-                                        }
-                                    },
-
                                     modifier =
                                         Modifier
-                                            .fillMaxWidth()
-                                )
+                                            .fillMaxWidth(),
+                                    colors =
+                                        CardDefaults.cardColors(
+                                            containerColor =
+                                                if (isSelected) {
+                                                    BrandColors.MintSoft
+                                                } else {
+                                                    BrandColors.Surface
+                                                }
+                                        ),
+                                    border =
+                                        BorderStroke(
+                                            1.dp,
+                                            if (isSelected) {
+                                                BrandColors.MintDeep
+                                            } else {
+                                                BrandColors.Outline
+                                            }
+                                        )
+                                ) {
+                                    Column(
+                                        modifier =
+                                            Modifier.padding(16.dp),
+                                        verticalArrangement =
+                                            Arrangement.spacedBy(4.dp)
+                                    ) {
+                                        Text(
+                                            text = mode.displayName,
+                                            style = MaterialTheme.typography.titleMedium,
+                                            fontWeight = FontWeight.SemiBold,
+                                            color = BrandColors.Ink
+                                        )
+                                        Text(
+                                            text = modeDescription(mode),
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = BrandColors.Muted
+                                        )
+                                    }
+                                }
                             }
                     }
 
