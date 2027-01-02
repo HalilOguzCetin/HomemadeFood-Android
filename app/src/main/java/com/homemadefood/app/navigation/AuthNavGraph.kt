@@ -1,4 +1,4 @@
-package com.homemadefood.app.navigation
+﻿package com.homemadefood.app.navigation
 
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.LaunchedEffect
@@ -67,6 +67,7 @@ fun NavGraphBuilder.authNavGraph(
 
             LoginScreen(
                 uiState = authUiState,
+                onRetrySessionClick = { authViewModel.retryExistingSession() },
 
                 onLoginClick = {
                         email,

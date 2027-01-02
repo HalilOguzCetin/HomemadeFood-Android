@@ -21,4 +21,4 @@ Release için doğrulanmış HTTPS adresi gerekir.
 
 homemadefood.releaseApiBaseUrl=https://API_ALAN_ADI/
 
-Release manifesti HTTP'yi engeller. Release adresi sağlanmadığında derleme örnek amaçlı https://example.invalid/ değerini kullanır. Bu APK gerçek sunucuya bağlanmaz. Gerçek dağıtımda yerel değeri vermeden APK yayınlanmamalı. Bu adresler API key veya parola değildir.
+Release manifesti HTTP'yi engeller. Yayın adresi verilmediğinde release derlemesi durdurulur. Yerel ve sayısal IP adresleri kabul edilmez. `homemadefood.releaseApiBaseUrl` veya `RELEASE_API_BASE_URL` Gradle özelliği; alternatif olarak `RELEASE_API_BASE_URL` ortam değişkeni kullanılabilir. Bu adres API anahtarı veya parola değildir.

@@ -37,6 +37,10 @@ sealed class AppDestination(
     data object CustomerAccount :
         AppDestination("customer/account")
 
+    data object ProducerSupport : AppDestination("producer/support")
+
+    data object Support : AppDestination("customer/support")
+
     data object CustomerProfile :
         AppDestination("customer/profile")
 

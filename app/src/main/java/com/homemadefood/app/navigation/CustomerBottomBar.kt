@@ -22,6 +22,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.homemadefood.app.R
 import com.homemadefood.app.navigation.AppDestination
@@ -111,7 +112,7 @@ fun CustomerBottomBar(
                      * yüksekliğinden daha kompakt.
                      */
                     .height(
-                        58.dp
+                        72.dp
                     )
                     .padding(
                         horizontal =
@@ -164,7 +165,7 @@ private fun CustomerBottomBarItemView(
         modifier =
             modifier
                 .height(
-                    50.dp
+                    64.dp
                 )
                 .clickable(
                     onClick =
@@ -192,7 +193,7 @@ private fun CustomerBottomBarItemView(
                     Modifier
                         .padding(
                             horizontal =
-                                13.dp,
+                                6.dp,
                             vertical =
                                 5.dp
                         ),
@@ -246,8 +247,9 @@ private fun CustomerBottomBarItemView(
                             CustomerHomeColors
                                 .TextMuted
                         },
+                    textAlign = TextAlign.Center,
                     maxLines =
-                        1
+                        2
                 )
             }
         }

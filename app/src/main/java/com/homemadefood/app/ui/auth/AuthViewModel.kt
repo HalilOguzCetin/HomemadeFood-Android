@@ -1,4 +1,4 @@
-package com.homemadefood.app.ui.auth
+﻿package com.homemadefood.app.ui.auth
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -91,11 +91,14 @@ class AuthViewModel(
                     _uiState.value =
                         AuthUiState(
                             isSessionChecking = false,
+                            canRetrySavedSession = true,
                             message =
                                 "Oturum şu anda doğrulanamadı. Daha sonra tekrar deneyin.",
                             isError = true
                         )
                 }
+            } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                throw cancelled
             } catch (_: IOException) {
                 /*
                  * Sunucuya ulaşılamaması tokenın
@@ -105,6 +108,7 @@ class AuthViewModel(
                 _uiState.value =
                     AuthUiState(
                         isSessionChecking = false,
+                        canRetrySavedSession = true,
                         message =
                             "Sunucuya bağlanılamadı. Backend'in açık olduğunu kontrol edin.",
                         isError = true
@@ -113,12 +117,25 @@ class AuthViewModel(
                 _uiState.value =
                     AuthUiState(
                         isSessionChecking = false,
+                        canRetrySavedSession = true,
                         message =
                             "Oturum kontrolü sırasında bir hata oluştu.",
                         isError = true
                     )
             }
         }
+    }
+
+    fun retryExistingSession() {
+        val current = _uiState.value
+        if (!current.canRetrySavedSession || current.isLoading || current.isSessionChecking) return
+        // Never enter a role graph from cached role data: getProfile must succeed again.
+        _uiState.value = AuthUiState(
+            isSessionChecking = true,
+            isLoading = true,
+            canRetrySavedSession = true
+        )
+        checkExistingSession()
     }
 
     fun login(

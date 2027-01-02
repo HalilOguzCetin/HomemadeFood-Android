@@ -234,9 +234,7 @@ class CreateOrderViewModel(
     ) {
         val isValid =
             paymentMethod ==
-                    PaymentMethods.CASH_ON_DELIVERY ||
-                    paymentMethod ==
-                    PaymentMethods.CARD_ON_DELIVERY
+                    PaymentMethods.CASH_ON_DELIVERY
 
         if (!isValid) {
             return

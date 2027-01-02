@@ -70,12 +70,8 @@ object PaymentMethods {
     const val CARD_ON_DELIVERY =
         "CardOnDelivery"
 
-    fun isSupported(
-        value: String?
-    ): Boolean =
-        PaymentMethod
-            .fromBackendValue(value) !=
-                PaymentMethod.UNKNOWN
+    // Historic door-card orders remain readable; only cash can be submitted until online is integrated.
+    fun isSupported(value: String?): Boolean = value == CASH_ON_DELIVERY
 
     fun displayName(
         value: String?

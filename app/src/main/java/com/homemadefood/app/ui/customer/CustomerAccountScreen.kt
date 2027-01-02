@@ -72,6 +72,7 @@ fun CustomerAccountScreen(
     onProducerApplicationClick: () -> Unit,
     onProducerModeClick: () -> Unit,
     onLogoutClick: () -> Unit,
+    onSupportClick: () -> Unit = {},
     onCourierClick: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
@@ -234,6 +235,9 @@ fun CustomerAccountScreen(
                     title = "Değerlendirmelerim",
                     onClick = onReviewsClick
                 )
+                AccountDivider()
+                AccountMenuRow(iconText = "?", title = "Destek Merkezi", onClick = onSupportClick)
+
 
 
 

@@ -1,7 +1,9 @@
 package com.homemadefood.app.data.remote
 
+import com.homemadefood.app.BuildConfig
+
 object ApiConfig {
-    val BASE_URL = com.homemadefood.app.BuildConfig.API_BASE_URL
+    const val BASE_URL = BuildConfig.API_BASE_URL
 
     fun resolveMediaUrl(
         imageUrl: String?

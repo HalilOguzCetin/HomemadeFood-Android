@@ -1,9 +1,37 @@
+import java.net.URI
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
     id(
         "com.google.android.libraries.mapsplatform.secrets-gradle-plugin"
     )
+}
+
+// Configure the deployment URL without changing the source or the local debug endpoint.
+val releaseApiUrl = providers.gradleProperty("homemadefood.releaseApiBaseUrl")
+    .orElse(providers.gradleProperty("RELEASE_API_BASE_URL"))
+    .orElse(providers.environmentVariable("RELEASE_API_BASE_URL"))
+    .map { it.trim() }.orElse("")
+fun quotedBuildValue(value: String) = "\"" + value.replace("\\", "\\\\").replace("\"", "\\\"") + "\""
+val validateReleaseApiUrl = tasks.register("validateReleaseApiUrl") {
+    doLast {
+        val url = releaseApiUrl.get()
+        val uri = runCatching { URI(url) }.getOrNull()
+        val host = uri?.host?.lowercase().orEmpty()
+        require(uri?.scheme == "https" && host.isNotBlank() && uri.rawUserInfo == null &&
+            uri.rawQuery == null && uri.rawFragment == null && url.endsWith("/")) {
+            "Set RELEASE_API_BASE_URL to the deployed HTTPS API URL ending in / before building release."
+        }
+        require(host != "localhost" && !host.endsWith(".localhost") && !host.endsWith(".local") &&
+            !host.contains(":") && !host.startsWith("[") &&
+            !host.matches(Regex("[0-9.]+"))) {
+            "Release API must use the deployed server DNS name, not a local or numeric IP address."
+        }
+    }
+}
+tasks.configureEach {
+    if (name == "preReleaseBuild") dependsOn(validateReleaseApiUrl)
 }
 
 android {
@@ -28,19 +56,14 @@ android {
 
     val debugApiUrl = providers.gradleProperty("homemadefood.debugApiBaseUrl")
         .orElse("http://10.0.2.2:5062/").get()
-    val releaseApiUrl = providers.gradleProperty("homemadefood.releaseApiBaseUrl")
-        .orElse("https://example.invalid/").get()
     require(debugApiUrl.endsWith("/")) { "Debug API URL must end with /" }
-    require(releaseApiUrl.startsWith("https://") && releaseApiUrl.endsWith("/")) {
-        "Release API URL must use HTTPS and end with /"
-    }
 
     buildTypes {
         debug {
-            buildConfigField("String", "API_BASE_URL", "\"$debugApiUrl\"")
+            buildConfigField("String", "API_BASE_URL", quotedBuildValue(debugApiUrl))
         }
         release {
-            buildConfigField("String", "API_BASE_URL", "\"$releaseApiUrl\"")
+            buildConfigField("String", "API_BASE_URL", quotedBuildValue(releaseApiUrl.get()))
             isMinifyEnabled = false
 
             proguardFiles(

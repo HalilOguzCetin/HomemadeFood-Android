@@ -1,4 +1,4 @@
-package com.homemadefood.app.data.remote
+﻿package com.homemadefood.app.data.remote
 
 import android.content.Context
 import com.homemadefood.app.data.local.SessionManager
@@ -9,6 +9,7 @@ import retrofit2.converter.gson.GsonConverterFactory
 import com.homemadefood.app.BuildConfig
 
 object RetrofitClient {
+    val supportApiService: SupportApiService by lazy { retrofit.create(SupportApiService::class.java) }
     val courierApiService: CourierApiService by lazy {
         retrofit.create(CourierApiService::class.java)
     }

@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -47,10 +48,10 @@ private data class CustomerHomeCampaign(
 private val homeCampaigns =
     listOf(
         CustomerHomeCampaign(
-            eyebrow = "HAFTA SONUNA ÖZEL",
-            title = "Ev yapımı sofralara küçük bir sürpriz",
+            eyebrow = "EV YAPIMI LEZZETLER",
+            title = "Sofranıza ev yapımı lezzetler",
             description =
-                "Seçili işletmelerde hafta sonu fırsatlarını keşfedin.",
+                "Seçtiğiniz adresteki işletmeleri ve yemekleri keşfedin.",
             emoji = "🍲",
             startColor =
                 BrandColors.MintSoft,
@@ -60,10 +61,10 @@ private val homeCampaigns =
         ),
 
         CustomerHomeCampaign(
-            eyebrow = "YENİ MUTFAKLAR",
-            title = "Yeni işletmeler aramıza katıldı",
+            eyebrow = "MUTFAKLARI KEŞFEDİN",
+            title = "Yakınınızdaki mutfaklara göz atın",
             description =
-                "Mahallenizdeki yeni ev mutfaklarına göz atın.",
+                "İşletme menülerini, fiyatlarını ve çalışma saatlerini inceleyin.",
             emoji = "🥘",
             startColor =
                 BrandColors.Coral,
@@ -230,7 +231,7 @@ private fun CustomerCampaignCard(
         modifier =
             Modifier
                 .width(286.dp)
-                .height(152.dp),
+                .heightIn(min = 152.dp),
         shape =
             RoundedCornerShape(
                 24.dp
@@ -249,7 +250,7 @@ private fun CustomerCampaignCard(
             modifier =
                 Modifier
                     .fillMaxWidth()
-                    .height(152.dp)
+                    .heightIn(min = 152.dp)
                     .background(
                         brush =
                             Brush.linearGradient(
@@ -299,8 +300,7 @@ private fun CustomerCampaignCard(
                             .titleLarge,
                     fontWeight =
                         FontWeight.Bold,
-                    color = contentColor,
-                    maxLines = 2
+                    color = contentColor
                 )
 
                 Spacer(
@@ -317,8 +317,7 @@ private fun CustomerCampaignCard(
                             .bodySmall,
                     color =
                         contentColor
-                            .copy(alpha = 1f),
-                    maxLines = 2
+                            .copy(alpha = 1f)
                 )
             }
 

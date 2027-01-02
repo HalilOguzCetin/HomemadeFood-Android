@@ -18,6 +18,8 @@ import androidx.navigation.NavType
 import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
 import androidx.navigation.navigation
+import com.homemadefood.app.ui.support.SupportScreen
+import com.homemadefood.app.ui.support.SupportTarget
 import com.homemadefood.app.ui.customer.CustomerAccountScreen
 import com.homemadefood.app.ui.customer.CustomerExploreScreen
 import com.homemadefood.app.ui.customer.CustomerExploreViewModel
@@ -106,6 +108,22 @@ fun NavGraphBuilder.customerNavGraph(
             AppDestination.CustomerHome.route
     ) {
 
+
+        composable(AppDestination.Support.route) {
+            SupportScreen(
+                onBack = { navController.popBackStack() },
+                onNavigate = { target ->
+                    val route = when (target) {
+                        SupportTarget.ORDERS -> AppDestination.Orders.route
+                        SupportTarget.ADDRESSES -> AppDestination.Addresses.route
+                        SupportTarget.PROFILE -> AppDestination.CustomerProfile.route
+                        SupportTarget.CART -> AppDestination.Cart.route
+                        SupportTarget.RECOMMENDATION -> AppDestination.Recommendation.route
+                    }
+                    navController.navigate(route) { launchSingleTop = true }
+                }
+            )
+        }
 
         customerHomeDestination(
             navController = navController,
@@ -819,6 +837,7 @@ private fun NavGraphBuilder.customerAccountDestination(
             }
         ) { innerPadding ->
             CustomerAccountScreen(
+                onSupportClick = { navController.navigate(AppDestination.Support.route) },
                 onCourierClick = {},
                 uiState =
                     customerProfileUiState,

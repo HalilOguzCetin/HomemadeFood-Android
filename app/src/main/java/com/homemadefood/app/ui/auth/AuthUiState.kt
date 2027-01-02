@@ -1,9 +1,10 @@
-package com.homemadefood.app.ui.auth
+﻿package com.homemadefood.app.ui.auth
 
 import com.homemadefood.app.data.model.AppMode
 
 data class AuthUiState(
     val isSessionChecking: Boolean = false,
+    val canRetrySavedSession: Boolean = false,
     val isLoading: Boolean = false,
     val isLoggedIn: Boolean = false,
 

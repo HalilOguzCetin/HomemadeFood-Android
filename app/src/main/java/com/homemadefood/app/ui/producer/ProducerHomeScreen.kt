@@ -29,6 +29,7 @@ fun ProducerHomeScreen(
     onOrdersClick: () -> Unit,
     onReviewsClick: () -> Unit,
     onLogoutClick: () -> Unit,
+    onSupportClick: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     Column(
@@ -115,6 +116,8 @@ fun ProducerHomeScreen(
         Spacer(
             modifier = Modifier.height(10.dp)
         )
+
+        OutlinedButton(onClick = onSupportClick, modifier = Modifier.fillMaxWidth()) { Text("Destek Merkezi") }
 
         TextButton(
             onClick = onLogoutClick,

@@ -1,5 +1,7 @@
 package com.homemadefood.app.navigation
 
+import com.homemadefood.app.ui.support.SupportScreen
+import com.homemadefood.app.ui.support.SupportTarget
 import android.content.Context
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.LaunchedEffect
@@ -64,6 +66,16 @@ fun NavGraphBuilder.producerNavGraph(
         startDestination =
             AppDestination.ProducerHome.route
     ) {
+        composable(AppDestination.ProducerSupport.route) {
+            SupportScreen(onBack = { navController.popBackStack() }, producer = true, onNavigate = { target ->
+                val route = when (target) {
+                    SupportTarget.ORDERS, SupportTarget.CART -> AppDestination.ProducerOrders.route
+                    SupportTarget.PROFILE, SupportTarget.ADDRESSES -> AppDestination.ProducerProfile.route
+                    SupportTarget.RECOMMENDATION -> AppDestination.ProducerFoods.route
+                }
+                navController.navigate(route) { launchSingleTop = true }
+            })
+        }
         producerHomeDestination(
             navController = navController,
             authViewModel = authViewModel,
@@ -120,6 +132,7 @@ private fun NavGraphBuilder.producerHomeDestination(
             AppDestination.ProducerHome.route
     ) {
         ProducerHomeScreen(
+            onSupportClick = { navController.navigate(AppDestination.ProducerSupport.route) },
             onApplicationStatusClick = {
                 navController.navigate(
                     AppDestination

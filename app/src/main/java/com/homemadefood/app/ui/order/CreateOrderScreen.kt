@@ -824,16 +824,10 @@ private fun PaymentSection(
             }
         )
 
-        PaymentMethodRow(
-            title = "Kapıda Kartla Ödeme",
-            selected =
-                selectedPaymentMethod == PaymentMethods.CARD_ON_DELIVERY,
-            enabled = enabled,
-            onClick = {
-                onPaymentMethodSelected(
-                    PaymentMethods.CARD_ON_DELIVERY
-                )
-            }
+        Text(
+            text = "Online ödeme henüz kullanılamıyor. Şu anda kapıda nakit ödeme yapabilirsiniz.",
+            style = MaterialTheme.typography.bodyMedium,
+            modifier = Modifier.padding(top = 12.dp)
         )
     }
 }

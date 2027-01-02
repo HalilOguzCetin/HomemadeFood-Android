@@ -1,7 +1,8 @@
-package com.homemadefood.app.ui.auth
+﻿package com.homemadefood.app.ui.auth
 
 import com.homemadefood.app.ui.components.AppOutlinedTextField as OutlinedTextField
 import com.homemadefood.app.ui.components.AppButton as Button
+import com.homemadefood.app.ui.components.AppOutlinedButton
 import android.util.Patterns
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
@@ -66,6 +67,8 @@ fun LoginScreen(
     onForgotPasswordClick: () -> Unit = {},
 
     onClearMessage: () -> Unit = {},
+
+    onRetrySessionClick: () -> Unit = {},
 
     modifier: Modifier = Modifier
 ) {
@@ -256,7 +259,7 @@ fun LoginScreen(
                         )
             ) {
                 Text(
-                    text = "Tekrar hoş geldiniz",
+                    text = if (uiState.canRetrySavedSession) "Oturumunuza devam edin" else "Tekrar hoş geldiniz",
                     color =
                         AuthVisualColors
                             .OliveText,
@@ -270,7 +273,7 @@ fun LoginScreen(
 
                 Text(
                     text =
-                        "Devam etmek için hesabınıza giriş yapın.",
+                        if (uiState.canRetrySavedSession) "Kayıtlı oturumunuz şu anda doğrulanamıyor. Bağlantınızı kontrol edip yeniden deneyebilirsiniz." else "Devam etmek için hesabınıza giriş yapın.",
                     modifier =
                         Modifier.padding(
                             top = 8.dp
@@ -291,6 +294,15 @@ fun LoginScreen(
                     modifier =
                         Modifier.height(24.dp)
                 )
+
+                if (uiState.canRetrySavedSession) {
+                    AppOutlinedButton(
+                        onClick = onRetrySessionClick,
+                        enabled = !uiState.isLoading && !uiState.isSessionChecking,
+                        modifier = Modifier.fillMaxWidth()
+                    ) { Text(if (uiState.isLoading) "Kontrol ediliyor…" else "Oturumu yeniden dene") }
+                    Spacer(modifier = Modifier.height(16.dp))
+                }
 
                 OutlinedTextField(
                     value = email,
