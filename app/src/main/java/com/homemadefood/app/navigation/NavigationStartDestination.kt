@@ -31,7 +31,7 @@ fun resolveStartDestination(
         }
 
         UserRole.ADMIN ->
-            AppGraph.ADMIN
+            AppGraph.ACCOUNT_NOTICE
 
         UserRole.UNKNOWN ->
             AppGraph.AUTH

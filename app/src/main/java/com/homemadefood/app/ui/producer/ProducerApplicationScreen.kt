@@ -22,6 +22,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.homemadefood.app.ui.components.AppErrorState
 import com.homemadefood.app.ui.components.AppLoadingState
+import com.homemadefood.app.ui.theme.BrandColors
+import androidx.compose.foundation.background
 import java.time.LocalDateTime
 import java.time.OffsetDateTime
 import java.time.format.DateTimeFormatter
@@ -45,6 +47,7 @@ fun ProducerApplicationScreen(
         uiState.application == null -> {
             Box(
                 modifier = modifier.fillMaxSize()
+                    .background(BrandColors.Background)
             ) {
                 AppErrorState(
                     message =
@@ -72,6 +75,7 @@ fun ProducerApplicationScreen(
             Column(
                 modifier = modifier
                     .fillMaxSize()
+                    .background(BrandColors.Background)
                     .verticalScroll(
                         rememberScrollState()
                     )
@@ -80,16 +84,11 @@ fun ProducerApplicationScreen(
                 verticalArrangement =
                     Arrangement.spacedBy(14.dp)
             ) {
-                TextButton(
-                    onClick = onBackClick
-                ) {
-                    Text("← Üretici Paneline Dön")
-                }
-
-                Text(
-                    text = "Üretici Başvurum",
-                    style =
-                        MaterialTheme.typography.headlineMedium
+                ProducerScreenHeader(
+                    title = "Başvuru durumum",
+                    description =
+                        "İşletmenizin onay ve uygunluk bilgilerini inceleyin.",
+                    onBackClick = onBackClick
                 )
 
                 Card(

@@ -235,13 +235,6 @@ object RetrofitClient {
         )
     }
 
-    val adminApiService:
-            AdminApiService by lazy {
-
-        retrofit.create(
-            AdminApiService::class.java
-        )
-    }
     val reviewApiService:
             ReviewApiService by lazy {
 

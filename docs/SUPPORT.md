@@ -16,3 +16,5 @@ Bağlantı kesik açılışta kayıtlı oturum silinmez ve doğrulanmadan müşt
 ## Destek talebi çalışmasının durumu
 
 Backend'de kalıcı talep/mesaj ve yönetici yanıt/durum API'leri eklendi. Android modelleri, Retrofit servisi ve SupportTicketsViewModel başlangıcı hazır. Talep ekranları ve müşteri/üretici/yönetici navigasyon bağlantıları **henüz tamamlanmadı ve kullanıcıya açılmadı**. Mevcut Destek Merkezi hâlâ durum sorgulama ve kurallı rehber işlevini sunar. Tamamlanan robot, yenileme ve oturum toparlanması Pixel 7'de test edildi; yeni talep ekranı için böyle bir doğrulama henüz yok.
+
+GitHub'daki C9 değişikliğiyle uyum: Android'de yönetici ekranı veya yeni yöneticiye özel destek API istemcisi eklenmez. Müşteri/üretici talep ekranları henüz eksik; yönetici yanıt/durum arayüzü Web Yönetim Paneli kapsamında tamamlanmalıdır.

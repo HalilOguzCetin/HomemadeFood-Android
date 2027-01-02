@@ -4,7 +4,7 @@ object AppGraph {
     const val AUTH = "auth_graph"
     const val CUSTOMER = "customer_graph"
     const val PRODUCER = "producer_graph"
-    const val ADMIN = "admin_graph"
+    const val ACCOUNT_NOTICE = "account_notice_graph"
 }
 
 sealed class AppDestination(
@@ -173,41 +173,6 @@ sealed class AppDestination(
             "producer/profile/address/map"
         )
 
-    // Admin
-    data object AdminHome :
-        AppDestination("admin/home")
-
-    data object AdminApplications :
-        AppDestination("admin/applications")
-
-    data object AdminUsers :
-        AppDestination("admin/users")
-
-    data object AdminUserDetail :
-        AppDestination(
-            "admin/users/{userId}"
-        ) {
-        const val USER_ID_ARGUMENT =
-            "userId"
-
-        fun createRoute(userId: Int) =
-            "admin/users/$userId"
-    }
-
-    data object AdminOrders :
-        AppDestination("admin/orders")
-
-    data object AdminOrderDetail :
-        AppDestination(
-            "admin/orders/{orderId}"
-        ) {
-        const val ORDER_ID_ARGUMENT =
-            "orderId"
-
-        fun createRoute(orderId: Int) =
-            "admin/orders/$orderId"
-    }
-
-    data object RecommendationAnalytics :
-        AppDestination("admin/analytics")
+    data object AccountNotice :
+        AppDestination("account/management-notice")
 }

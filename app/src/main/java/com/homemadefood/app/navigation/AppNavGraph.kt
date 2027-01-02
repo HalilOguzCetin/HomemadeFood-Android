@@ -115,10 +115,7 @@ fun AppNavGraph(
             }
         )
 
-        adminNavGraph(
-            navController = navController,
-            context = context,
-
+        accountNoticeNavGraph(
             onLogoutClick = {
                 authViewModel.logout()
             }
@@ -134,7 +131,7 @@ private fun NavDestination?.findCurrentAppGraphRoute():
             AppGraph.AUTH,
             AppGraph.CUSTOMER,
             AppGraph.PRODUCER,
-            AppGraph.ADMIN
+            AppGraph.ACCOUNT_NOTICE
         )
 
     var destination =

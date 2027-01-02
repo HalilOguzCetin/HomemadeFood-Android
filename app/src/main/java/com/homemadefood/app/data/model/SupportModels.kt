@@ -6,4 +6,3 @@ data class SupportTicketDetail(val ticket:SupportTicketSummary,val messages:List
 data class SupportPage(val items:List<SupportTicketSummary>,val page:Int,val hasMore:Boolean)
 data class CreateSupportTicketRequest(val requestId:String,val context:String,val category:String,val subject:String,val body:String,val orderId:Int?)
 data class ReplySupportRequest(val requestId:String,val expectedVersion:Int,val body:String)
-data class ChangeSupportStatusRequest(val requestId:String,val expectedVersion:Int,val status:String,val body:String)

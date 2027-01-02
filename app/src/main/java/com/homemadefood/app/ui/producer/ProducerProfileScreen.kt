@@ -36,6 +36,7 @@ import com.homemadefood.app.ui.components.AppErrorState
 import com.homemadefood.app.ui.components.AppLoadingState
 import com.homemadefood.app.ui.customer.ProducerBusinessImagePicker
 import com.homemadefood.app.ui.customer.ProducerBusinessImagePreview
+import com.homemadefood.app.ui.theme.BrandColors
 import java.time.LocalDateTime
 import java.time.OffsetDateTime
 import java.time.format.DateTimeFormatter
@@ -107,6 +108,7 @@ fun ProducerProfileScreen(
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
+        containerColor = BrandColors.Background,
 
         snackbarHost = {
             SnackbarHost(
@@ -303,39 +305,16 @@ private fun ProducerProfileContent(
                 vertical = 16.dp
             )
     ) {
-        TextButton(
-            onClick = onBackClick,
-            enabled = !uiState.isSaving
-        ) {
-            Text("← Üretici Paneline Dön")
-        }
-
-        Spacer(
-            modifier = Modifier.height(4.dp)
-        )
-
-        Text(
-            text = "İşletme Profilim",
-            style =
-                MaterialTheme.typography
-                    .headlineMedium
-        )
-
-        Spacer(
-            modifier = Modifier.height(6.dp)
-        )
-
-        Text(
-            text =
+        ProducerScreenHeader(
+            title = "İşletme profilim",
+            description =
                 if (uiState.isEditing) {
-                    "İşletme bilgilerinizi, konumunuzu ve kapasitenizi güncelleyin."
+                    "İşletme bilgilerinizi ve konumunuzu güncelleyin."
                 } else {
-                    "İşletme bilgilerinizi ve kapasitenizi yönetin."
+                    "İşletme bilgilerinizi ve konumunuzu yönetin."
                 },
-
-            style =
-                MaterialTheme.typography
-                    .bodyLarge
+            onBackClick = onBackClick,
+            backEnabled = !uiState.isSaving
         )
 
         Spacer(
@@ -344,10 +323,6 @@ private fun ProducerProfileContent(
 
         ProducerProfileStatusCard(
             profile = profile
-        )
-
-        Spacer(
-            modifier = Modifier.height(14.dp)
         )
 
         Spacer(

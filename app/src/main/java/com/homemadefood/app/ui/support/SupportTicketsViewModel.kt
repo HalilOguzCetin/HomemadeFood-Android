@@ -15,7 +15,7 @@ import java.io.IOException
 
 private class SupportApiFailure(val status:Int,message:String):Exception(message)
 data class SupportTicketsState(val items:List<SupportTicketSummary> = emptyList(),val page:Int=1,val hasMore:Boolean=false,val detail:SupportTicketDetail?=null,val busy:Boolean=false,val error:String?=null,val status:String?=null,val denied:Boolean=false)
-class SupportTicketsViewModel(private val admin:Boolean,private val producer:Boolean):ViewModel() {
+class SupportTicketsViewModel(private val producer:Boolean):ViewModel() {
  private val api=RetrofitClient.supportApiService
  private val mutable=MutableStateFlow(SupportTicketsState())
  val state=mutable.asStateFlow()
@@ -39,7 +39,7 @@ class SupportTicketsViewModel(private val admin:Boolean,private val producer:Boo
    finally {mutable.value=mutable.value.copy(busy=false)}
   }
  }
- private suspend fun page(number:Int):SupportPage=if(admin)data(api.all(number,mutable.value.status)) else data(api.mine(number,mutable.value.status,if(producer)"Producer" else "Customer"))
+ private suspend fun page(number:Int):SupportPage=data(api.mine(number,mutable.value.status,if(producer)"Producer" else "Customer"))
  fun refreshList()=task {
   val result=page(1);mutable.value=mutable.value.copy(items=result.items,page=1,hasMore=result.hasMore,detail=null,denied=false)
  }
@@ -56,10 +56,7 @@ class SupportTicketsViewModel(private val admin:Boolean,private val producer:Boo
  fun reply(key:String,body:String,done:()->Unit) {val t=mutable.value.detail?.ticket?:return;task {
   mutable.value=mutable.value.copy(detail=data(api.reply(t.id,ReplySupportRequest(key,t.version,body.trim()))));done()
  }}
- fun status(key:String,value:String,body:String,done:()->Unit) {if(!admin)return;val t=mutable.value.detail?.ticket?:return;task {
-  mutable.value=mutable.value.copy(detail=data(api.status(t.id,ChangeSupportStatusRequest(key,t.version,value,body.trim()))));done()
- }}
- class Factory(private val admin:Boolean,private val producer:Boolean):ViewModelProvider.Factory {
-  @Suppress("UNCHECKED_CAST") override fun <T:ViewModel> create(modelClass:Class<T>):T=SupportTicketsViewModel(admin,producer) as T
+ class Factory(private val producer:Boolean):ViewModelProvider.Factory {
+  @Suppress("UNCHECKED_CAST") override fun <T:ViewModel> create(modelClass:Class<T>):T=SupportTicketsViewModel(producer) as T
  }
 }

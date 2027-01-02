@@ -34,6 +34,8 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.homemadefood.app.ui.components.AppInlineMessage
 import com.homemadefood.app.ui.components.AppMessageType
+import com.homemadefood.app.ui.theme.BrandColors
+import androidx.compose.foundation.background
 import coil3.compose.AsyncImage
 
 @Composable
@@ -83,6 +85,7 @@ fun CreateFoodScreen(
     Column(
         modifier = modifier
             .fillMaxSize()
+            .background(BrandColors.Background)
             .verticalScroll(
                 rememberScrollState()
             )
@@ -91,24 +94,13 @@ fun CreateFoodScreen(
         verticalArrangement =
             Arrangement.spacedBy(12.dp)
     ) {
-        TextButton(
-            onClick = onBackClick,
-            enabled = !uiState.isSaving
-        ) {
-            Text("← Yemeklerime Dön")
-        }
-
-        Text(
-            text = "Yeni Yemek Ekle",
-            style =
-                MaterialTheme.typography.headlineMedium
-        )
-
-        Text(
-            text =
-                "Yemeğin satış bilgilerini eksiksiz doldurun.",
-            style =
-                MaterialTheme.typography.bodyMedium
+        ProducerScreenHeader(
+            title = "Yeni yemek ekle",
+            description =
+                "Fotoğraf, fiyat ve üretim bilgilerini doldurun.",
+            onBackClick = onBackClick,
+            backLabel = "Yemeklerim",
+            backEnabled = !uiState.isSaving
         )
 
         Spacer(
